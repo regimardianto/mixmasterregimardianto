@@ -3,149 +3,83 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#D4D3CE" />
-  <title>Audio Mix mastering "by Regi mardianto"</title>
+  <title>Audio Mix Mastering "by Regi mardianto"</title>
   <link rel="manifest" href="manifest.json" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
   <style>
     :root {
-      --bg-canvas: #D4D3CE;
-      --surface-card: #E2E1DC;
+      --bg-canvas: #E8E6E1;
+      --surface-card: #F3F1ED;
       --accent-red: #E31E14;
       --accent-sand: #C4AE8D;
       --ink-black: #111111;
-      --ink-muted: #4A4945;
+      --ink-muted: #57544E;
       --white: #FFFFFF;
-      --border-ink: 1.5px solid #111111;
       --radius-lg: 24px;
-      --radius-md: 16px;
+      --border-ink: 1.5px solid #111111;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
-      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-canvas);
+      background: var(--bg-canvas);
       color: var(--ink-black);
+      font-family: 'Space Grotesk', sans-serif;
       min-height: 100vh;
-      padding: 18px;
     }
 
-    .display-font {
-      font-family: 'Archivo Black', sans-serif;
-      text-transform: uppercase;
-      letter-spacing: -0.03em;
-      line-height: 0.96;
-    }
-
+    .display-font { font-family: 'Archivo Black', sans-serif; text-transform: uppercase; letter-spacing: -0.03em; line-height: 0.94; }
     .mono { font-family: 'JetBrains Mono', monospace; }
+    .shell { max-width: 1320px; margin: 0 auto; padding: 18px 20px 44px; }
 
-    .shell {
-      max-width: 1440px;
-      margin: 0 auto;
-    }
-
-    /* ==================== LOGIN GATE (SWISS BENTO STYLE) ==================== */
-    #loginScreen {
-      min-height: calc(100vh - 36px);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 10px 6px;
-    }
-
-    .login-bento {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 20px;
-      align-items: stretch;
-      margin: auto 0;
-    }
-
-    @media (max-width: 920px) { .login-bento { grid-template-columns: 1fr; } }
+    /* LOGIN SCREEN */
+    #loginScreen { min-height: 92vh; display: flex; flex-direction: column; justify-content: space-between; }
+    .login-bento { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 20px; margin: auto 0; }
+    @media (max-width: 860px) { .login-bento { grid-template-columns: 1fr; } }
 
     .login-hero-box {
+      background: var(--surface-card);
+      border: var(--border-ink);
+      border-radius: var(--radius-lg);
+      padding: 36px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 10px 0;
+      min-height: 350px;
     }
-
-    .login-hero-title {
-      font-size: clamp(2.4rem, 5vw, 4.3rem);
-      color: var(--ink-black);
-    }
-
-    .login-byline {
-      font-size: clamp(1.1rem, 2.2vw, 1.65rem);
-      font-weight: 700;
-      margin-top: 10px;
-      color: var(--ink-black);
-    }
-
-    .asterisk-row {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-top: 18px;
-    }
-
-    .red-asterisk {
-      color: var(--accent-red);
-      font-size: clamp(2.6rem, 4.8vw, 4rem);
-      line-height: 0.8;
-      font-weight: 900;
-      user-select: none;
-    }
+    .login-hero-title { font-size: clamp(2.4rem, 5vw, 4.4rem); }
+    .asterisk-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .red-asterisk { color: var(--accent-red); font-size: clamp(2rem, 3.8vw, 3rem); font-weight: 900; line-height: 1; }
 
     .login-card-red {
       background: var(--accent-red);
       color: var(--white);
       border-radius: var(--radius-lg);
-      padding: 28px;
+      padding: 32px 28px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 16px;
     }
-
-    .login-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .black-dot {
-      width: 15px;
-      height: 15px;
-      background: var(--ink-black);
-      border-radius: 50%;
-    }
+    .black-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--ink-black); display: inline-block; }
 
     .login-field {
       width: 100%;
-      background: var(--white);
-      border: 2px solid var(--ink-black);
-      border-radius: 999px;
-      padding: 12px 18px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      border-radius: 14px;
+      padding: 13px 15px;
+      color: var(--white);
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--ink-black);
-      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 600;
       outline: none;
       margin-bottom: 10px;
     }
-
-    .pin-field {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.35rem;
-      letter-spacing: 0.45em;
-    }
-
+    .login-field::placeholder { color: rgba(255, 255, 255, 0.78); }
+    .pin-field { font-family: 'JetBrains Mono', monospace; font-size: 1.25rem; letter-spacing: 0.35em; text-align: center; }
     .btn-login-submit {
       width: 100%;
       background: var(--ink-black);
@@ -153,732 +87,229 @@
       border: none;
       border-radius: 999px;
       padding: 14px;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.88rem;
       font-weight: 700;
+      font-size: 0.85rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
       cursor: pointer;
     }
+    .login-err { background: var(--ink-black); color: #FF9E99; font-size: 0.78rem; font-weight: 600; padding: 9px 12px; border-radius: 10px; display: none; }
 
-    .btn-login-submit:hover { opacity: 0.9; }
-
-    .login-err {
-      background: var(--ink-black);
-      color: #FFD23F;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 8px 14px;
-      border-radius: 12px;
-      text-align: center;
-      display: none;
-    }
-
-    /* ==================== TOP NAVBAR ==================== */
+    /* NAVBAR & WORKSPACE */
     #appWorkspace { display: none; }
-
     .navbar {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 6px 4px 18px;
-    }
-
-    .brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      line-height: 1.15;
-    }
-
-    .logo-mark {
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-    }
-
-    .logo-half {
-      width: 12px;
-      height: 22px;
-      background: var(--ink-black);
-      border-radius: 12px 0 0 12px;
-    }
-
-    .logo-circle {
-      width: 22px;
-      height: 22px;
-      background: var(--ink-black);
-      border-radius: 50%;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      padding: 10px 6px 18px;
+      border-bottom: 1px solid rgba(17, 17, 17, 0.15);
+      margin-bottom: 18px;
       flex-wrap: wrap;
+      gap: 12px;
     }
+    .brand-logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.82rem; line-height: 1.15; }
+    .logo-mark { display: inline-flex; align-items: center; gap: 3px; }
+    .logo-half { width: 10px; height: 20px; background: var(--ink-black); border-radius: 10px 0 0 10px; }
+    .logo-circle { width: 20px; height: 20px; background: var(--ink-black); border-radius: 50%; }
 
+    .nav-links { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .nav-btn {
       background: transparent;
-      border: 1.5px solid transparent;
+      border: none;
       font-family: 'Space Grotesk', sans-serif;
       font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
       color: var(--ink-black);
       cursor: pointer;
-      padding: 7px 13px;
+      padding: 6px 10px;
       border-radius: 999px;
-      transition: all 0.15s;
     }
+    .nav-btn.active { background: var(--ink-black); color: var(--white); }
+    .nav-btn.live-tab { border: 1.5px solid var(--accent-red); color: var(--accent-red); }
+    .nav-btn.live-tab.active { background: var(--accent-red); color: var(--white); }
 
-    .nav-btn.highlight-tab {
-      border-color: var(--accent-red);
-      color: var(--accent-red);
-    }
+    .pill-badge { border: var(--border-ink); border-radius: 999px; padding: 6px 13px; font-size: 0.72rem; font-weight: 700; }
+    .btn-logout { background: var(--accent-red); color: var(--white); border: none; border-radius: 999px; padding: 7px 14px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
 
-    .nav-btn.active {
-      background: var(--ink-black);
-      border-color: var(--ink-black);
-      color: var(--white);
-    }
+    /* HERO */
+    .hero-grid { display: grid; grid-template-columns: 1.45fr 0.55fr; gap: 18px; margin-bottom: 18px; }
+    @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } }
+    .hero-big-text { font-size: clamp(2rem, 4.2vw, 3.6rem); }
+    .red-hello-card { background: var(--accent-red); color: var(--white); border-radius: var(--radius-lg); padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between; }
 
-    .nav-right-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    /* MAIN GRID */
+    .main-bento { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 18px; align-items: start; }
+    @media (max-width: 1020px) { .main-bento { grid-template-columns: 1fr; } }
 
-    .pill-search {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      border: var(--border-ink);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.25);
-    }
+    .left-stack { display: flex; flex-direction: column; gap: 16px; }
+    .dual-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 580px) { .dual-cards { grid-template-columns: 1fr; } }
 
-    .btn-logout {
-      background: var(--accent-red);
-      color: var(--white);
-      border: none;
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    /* ==================== HERO BENTO HEADER ==================== */
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.45fr 0.55fr;
-      gap: 20px;
-      margin-bottom: 20px;
-      align-items: stretch;
-    }
-
-    @media (max-width: 980px) { .hero-grid { grid-template-columns: 1fr; } }
-
-    .hero-title-wrap {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 4px;
-    }
-
-    .hero-top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .hero-big-text {
-      font-size: clamp(2.1rem, 4.4vw, 3.85rem);
-      color: var(--ink-black);
-    }
-
-    .hero-sub-copy {
-      max-width: 255px;
-      font-size: 0.78rem;
-      line-height: 1.45;
-      color: var(--ink-muted);
-      font-weight: 500;
-      padding-top: 4px;
-    }
-
-    .red-hello-card {
-      background: var(--accent-red);
-      color: var(--white);
-      border-radius: var(--radius-lg);
-      padding: 22px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 185px;
-    }
-
-    .red-hello-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .red-hello-head span {
-      font-family: 'Archivo Black', sans-serif;
-      font-size: 1.25rem;
-      letter-spacing: -0.02em;
-    }
-
-    .red-hello-card p {
-      font-size: 0.8rem;
-      line-height: 1.48;
-      color: rgba(255, 255, 255, 0.94);
-      margin-top: 12px;
-    }
-
-    /* ==================== MAIN WORKSPACE BENTO GRID ==================== */
-    .main-bento {
-      display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    @media (max-width: 1060px) { .main-bento { grid-template-columns: 1fr; } }
-
-    .left-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .dual-cards {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    @media (max-width: 600px) { .dual-cards { grid-template-columns: 1fr; } }
-
-    .bento-tile {
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 220px;
-    }
-
-    .tile-sand { background: var(--accent-sand); color: var(--ink-black); }
+    .bento-tile { border-radius: var(--radius-lg); padding: 18px; display: flex; flex-direction: column; justify-content: space-between; min-height: 205px; }
+    .tile-sand { background: var(--accent-sand); }
     .tile-red { background: var(--accent-red); color: var(--white); }
-    .tile-light { background: var(--surface-card); border: var(--border-ink); color: var(--ink-black); }
-
-    .arrow-badge {
-      font-size: 1.5rem;
-      font-weight: 700;
-      line-height: 1;
-      margin-bottom: 10px;
-    }
-
-    .tile-dots {
-      display: flex;
-      gap: 5px;
-      margin-top: 14px;
-    }
-
-    .tile-dots span {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--white);
-    }
-
-    .mode-switch-group {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 8px;
-    }
 
     .mode-option {
+      width: 100%;
       background: rgba(17, 17, 17, 0.08);
       border: 1.5px solid var(--ink-black);
       color: var(--ink-black);
-      padding: 10px 12px;
+      padding: 9px 11px;
       border-radius: 12px;
       font-weight: 700;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       text-align: left;
       cursor: pointer;
+      margin-top: 7px;
     }
+    .mode-option.active { background: var(--ink-black); color: var(--white); }
 
-    .mode-option.active {
-      background: var(--ink-black);
-      color: var(--white);
-    }
-
-    .upload-label {
-      border: 1.5px dashed rgba(255, 255, 255, 0.8);
-      border-radius: 14px;
-      padding: 16px 12px;
-      text-align: center;
-      cursor: pointer;
-      display: block;
-      margin-top: 8px;
-    }
-
-    .upload-label:hover { background: rgba(0, 0, 0, 0.12); }
+    .upload-label { border: 1.5px dashed rgba(255, 255, 255, 0.85); border-radius: 14px; padding: 15px 10px; text-align: center; cursor: pointer; display: block; margin-top: 10px; }
     .upload-label input[type="file"] { display: none; }
 
     .category-pill-bar {
       border: var(--border-ink);
       border-radius: 999px;
-      padding: 10px 18px;
+      padding: 9px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.25);
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.3);
     }
-
-    .cat-item {
-      background: transparent;
-      border: none;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      text-decoration: underline;
-      color: var(--ink-black);
-      cursor: pointer;
-    }
-
+    .cat-item { background: transparent; border: none; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; text-decoration: underline; cursor: pointer; }
     .cat-item.active { color: var(--accent-red); }
 
-    .mini-star {
-      color: var(--accent-red);
-      font-weight: 900;
-      font-size: 0.9rem;
-    }
+    .monitor-card { background: var(--surface-card); border: var(--border-ink); border-radius: var(--radius-lg); padding: 18px; }
+    canvas.scope-canvas { width: 100%; height: 135px; background: #141413; border-radius: 14px; display: block; margin: 10px 0; }
 
-    .monitor-card {
-      background: var(--surface-card);
-      border: var(--border-ink);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .btn-ink { background: var(--ink-black); color: var(--white); border: none; padding: 9px 14px; border-radius: 999px; font-weight: 700; font-size: 0.74rem; text-transform: uppercase; cursor: pointer; }
+    .btn-red { background: var(--accent-red); color: var(--white); border: none; padding: 9px 14px; border-radius: 999px; font-weight: 700; font-size: 0.74rem; text-transform: uppercase; cursor: pointer; }
+    .btn-green { background: #1B6B3A; color: var(--white); border: none; padding: 9px 14px; border-radius: 999px; font-weight: 700; font-size: 0.74rem; text-transform: uppercase; cursor: pointer; }
+    .btn-outline { background: transparent; border: var(--border-ink); color: var(--ink-black); padding: 8px 13px; border-radius: 999px; font-weight: 700; font-size: 0.72rem; text-transform: uppercase; cursor: pointer; }
+    .btn-outline.active { background: var(--accent-red); border-color: var(--accent-red); color: var(--white); }
 
-    canvas.scope-canvas {
-      width: 100%;
-      height: 145px;
-      background: #141413;
+    .export-bar {
+      background: rgba(255, 255, 255, 0.65);
+      border: 1.5px solid var(--ink-black);
       border-radius: 14px;
-      display: block;
-      margin: 12px 0;
-    }
-
-    .audio-controls {
+      padding: 11px 13px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .btn-ink {
-      background: var(--ink-black);
-      color: var(--white);
-      border: none;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .btn-red {
-      background: var(--accent-red);
-      color: var(--white);
-      border: none;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .btn-outline {
-      background: transparent;
-      border: var(--border-ink);
-      color: var(--ink-black);
-      padding: 9px 15px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .btn-outline.active {
-      background: var(--accent-red);
-      border-color: var(--accent-red);
-      color: var(--white);
-    }
-
-    .metrics-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-
-    @media (max-width: 600px) { .metrics-strip { grid-template-columns: repeat(2, 1fr); } }
-
-    .m-box {
-      background: rgba(255, 255, 255, 0.48);
-      border: 1px solid rgba(17, 17, 17, 0.25);
-      border-radius: 12px;
-      padding: 10px;
-    }
-
-    .m-box span { display: block; font-size: 0.68rem; text-transform: uppercase; font-weight: 700; color: var(--ink-muted); }
-    .m-box strong { font-family: 'JetBrains Mono', monospace; font-size: 0.94rem; color: var(--ink-black); }
-    .m-box small { display: block; font-size: 0.68rem; font-weight: 600; color: #1B6B3A; margin-top: 2px; }
-    .m-box small.warn { color: var(--accent-red); }
-
-    /* ==================== RIGHT BIG SAND PANEL: 2 DROPDOWNS & RACK ==================== */
-    .right-sand-panel {
-      background: var(--accent-sand);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      color: var(--ink-black);
-    }
-
-    .right-header {
-      display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-
-    .right-header h2 { font-size: 1.7rem; max-width: 340px; }
-
-    .multitrack-bar {
-      background: rgba(255, 255, 255, 0.4);
-      border: var(--border-ink);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 16px;
-    }
-
-    .dual-dropdown-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 12px;
     }
 
-    @media (max-width: 640px) { .dual-dropdown-grid { grid-template-columns: 1fr; } }
+    .metrics-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    @media (max-width: 580px) { .metrics-strip { grid-template-columns: repeat(2, 1fr); } }
+    .m-box { background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(17, 17, 17, 0.25); border-radius: 12px; padding: 9px; }
+    .m-box span { display: block; font-size: 0.66rem; text-transform: uppercase; font-weight: 700; color: var(--ink-muted); }
+    .m-box strong { font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; }
+    .m-box small { display: block; font-size: 0.66rem; font-weight: 600; color: #1B6B3A; }
+    .m-box small.warn { color: var(--accent-red); }
 
-    .dd-group label {
-      display: block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-      color: var(--ink-black);
-    }
+    /* RIGHT SAND PANEL & ADJUSTABLE RACK */
+    .right-sand-panel { background: var(--accent-sand); border-radius: var(--radius-lg); padding: 20px; }
+    .right-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
 
-    .studio-select {
-      width: 100%;
-      background: var(--ink-black);
-      color: var(--white);
-      border: none;
-      padding: 9px 12px;
-      border-radius: 12px;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      outline: none;
-    }
+    .multitrack-bar { background: rgba(255, 255, 255, 0.42); border: var(--border-ink); border-radius: 16px; padding: 12px; margin-bottom: 14px; }
+    .dual-dropdown-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    @media (max-width: 580px) { .dual-dropdown-grid { grid-template-columns: 1fr; } }
+    .dd-group label { display: block; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; margin-bottom: 4px; }
+    .studio-select { width: 100%; background: var(--ink-black); color: var(--white); border: none; padding: 8px 11px; border-radius: 10px; font-weight: 700; font-size: 0.76rem; }
+    .studio-select.red-select { background: var(--accent-red); }
 
-    .studio-select.red-select {
-      background: var(--accent-red);
-      color: var(--white);
-    }
+    .track-pills-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+    @media (max-width: 580px) { .track-pills-grid { grid-template-columns: repeat(2, 1fr); } }
+    .t-pill { background: rgba(255, 255, 255, 0.7); border: 1.5px solid var(--ink-black); padding: 6px 4px; border-radius: 9px; font-size: 0.68rem; font-weight: 700; cursor: pointer; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .t-pill.active { background: var(--accent-red); border-color: var(--accent-red); color: var(--white); }
 
-    .track-pills-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-    }
+    .rack-container { display: flex; flex-direction: column; gap: 10px; max-height: 470px; overflow-y: auto; padding-right: 4px; margin-bottom: 14px; }
+    .fx-card { background: rgba(255, 255, 255, 0.78); border: 1.5px solid var(--ink-black); border-radius: 14px; padding: 11px 13px; }
+    .fx-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; gap: 6px; }
+    .fx-head strong { font-size: 0.8rem; text-transform: uppercase; }
+    .fx-badge { background: var(--ink-black); color: var(--white); font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; padding: 3px 8px; border-radius: 999px; }
 
-    @media (max-width: 640px) { .track-pills-grid { grid-template-columns: repeat(2, 1fr); } }
-
-    .t-pill {
-      background: rgba(255, 255, 255, 0.65);
-      border: 1.5px solid var(--ink-black);
-      color: var(--ink-black);
-      padding: 7px 6px;
-      border-radius: 10px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .t-pill.active {
-      background: var(--accent-red);
-      border-color: var(--accent-red);
-      color: var(--white);
-    }
-
-    .rack-container {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 430px;
-      overflow-y: auto;
-      padding-right: 4px;
-      margin-bottom: 16px;
-    }
-
-    .fx-card {
-      background: rgba(255, 255, 255, 0.68);
-      border: 1.5px solid var(--ink-black);
-      border-radius: 14px;
-      padding: 12px 14px;
-    }
-
-    .fx-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-      gap: 8px;
-    }
-
-    .fx-head strong { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.02em; }
-
-    .fx-badge {
-      background: var(--ink-black);
-      color: var(--white);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-
-    .param-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
-
-    .p-chip {
-      background: var(--bg-canvas);
-      border: 1px solid var(--ink-black);
-      padding: 4px 8px;
-      border-radius: 6px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.73rem;
-      font-weight: 600;
-    }
-
+    .param-grid { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+    .p-chip { background: var(--bg-canvas); border: 1px solid var(--ink-black); padding: 3px 7px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 600; }
     .p-chip b { color: var(--accent-red); }
-    .fx-tip { font-size: 0.76rem; color: #2B2A27; line-height: 1.4; }
+
+    /* ADJUST SLIDER BOX */
+    .adjust-box { background: rgba(17, 17, 17, 0.06); border-radius: 10px; padding: 8px 10px; margin-bottom: 7px; display: flex; flex-direction: column; gap: 6px; }
+    .adj-row { display: grid; grid-template-columns: 112px 1fr 66px; align-items: center; gap: 8px; font-size: 0.7rem; font-weight: 700; }
+    .adj-slider { width: 100%; accent-color: var(--accent-red); cursor: pointer; }
+    .adj-val { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; text-align: right; }
+    .fx-tip { font-size: 0.73rem; color: #2B2A27; line-height: 1.38; }
 
     .save-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+    .name-input { flex: 1; min-width: 170px; background: rgba(255, 255, 255, 0.82); border: var(--border-ink); border-radius: 999px; padding: 9px 14px; font-size: 0.8rem; font-weight: 600; outline: none; }
 
-    .name-input {
-      flex: 1;
-      min-width: 180px;
-      background: rgba(255, 255, 255, 0.78);
-      border: var(--border-ink);
-      border-radius: 999px;
-      padding: 10px 16px;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 600;
-      outline: none;
-    }
+    /* LIVE MIXER MONITOR */
+    .mixer-knob-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 10px; }
+    @media (max-width: 580px) { .mixer-knob-grid { grid-template-columns: repeat(2, 1fr); } }
+    .knob-card { background: rgba(255, 255, 255, 0.75); border: 1.5px solid var(--ink-black); border-radius: 12px; padding: 10px; text-align: center; }
+    .knob-card span { display: block; font-size: 0.66rem; font-weight: 700; color: var(--ink-muted); }
+    .knob-card strong { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; color: var(--accent-red); margin: 3px 0; }
+    .knob-card small { display: block; font-size: 0.68rem; line-height: 1.3; }
+    .live-meter-bar { width: 100%; height: 16px; background: #141413; border-radius: 999px; overflow: hidden; border: 1.5px solid var(--ink-black); margin: 8px 0; }
+    .live-meter-fill { height: 100%; width: 4%; background: #25A25A; transition: width 0.06s linear; }
 
-    /* ==================== REALTIME EXTERNAL MIXER SETUP PAGE ==================== */
-    .mixer-knob-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    @media (max-width: 640px) { .mixer-knob-grid { grid-template-columns: repeat(2, 1fr); } }
-
-    .knob-card {
-      background: rgba(255, 255, 255, 0.7);
-      border: 1.5px solid var(--ink-black);
-      border-radius: 14px;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .knob-card span {
-      display: block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-    }
-
-    .knob-card strong {
-      display: block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.05rem;
-      color: var(--accent-red);
-      margin: 4px 0;
-    }
-
-    .knob-card small {
-      display: block;
-      font-size: 0.71rem;
-      color: var(--ink-black);
-      line-height: 1.35;
-    }
-
-    .live-meter-bar {
-      width: 100%;
-      height: 18px;
-      background: #141413;
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1.5px solid var(--ink-black);
-      margin: 10px 0;
-    }
-
-    .live-meter-fill {
-      height: 100%;
-      width: 5%;
-      background: #25A25A;
-      transition: width 0.06s linear, background 0.1s;
-    }
-
-    /* ==================== SUB VIEWS ==================== */
+    /* SUB VIEWS & TABLE */
     .view-section { display: none; }
     .view-section.active { display: block; }
+    .archive-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; margin-top: 14px; }
+    .saved-preset-card { background: var(--surface-card); border: var(--border-ink); border-radius: var(--radius-lg); padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .history-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.82rem; }
+    .history-table th, .history-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid rgba(17, 17, 17, 0.2); }
 
-    .archive-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 16px;
-      margin-top: 16px;
-    }
-
-    .saved-preset-card {
-      background: var(--surface-card);
-      border: var(--border-ink);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .history-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 14px;
-      font-size: 0.84rem;
-    }
-
-    .history-table th, .history-table td {
-      text-align: left;
-      padding: 12px 14px;
-      border-bottom: 1px solid rgba(17, 17, 17, 0.2);
-    }
-
-    .history-table th {
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      background: rgba(17, 17, 17, 0.06);
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      background: var(--ink-black);
-      color: var(--white);
-      padding: 12px 18px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      opacity: 0;
-      transform: translateY(12px);
-      transition: all 0.2s;
-      pointer-events: none;
-      z-index: 9999;
-    }
-
+    .toast { position: fixed; bottom: 20px; right: 20px; background: var(--ink-black); color: var(--white); padding: 11px 17px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; opacity: 0; transform: translateY(10px); transition: all 0.2s; pointer-events: none; z-index: 9999; }
     .toast.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
 
   <div class="shell">
-    <!-- ==================== 1. LOGIN SCREEN ==================== -->
+    <!-- 1. LOGIN SCREEN (PIN TERSAMARKAN ****) -->
     <section id="loginScreen">
       <div class="navbar">
         <div class="brand-logo">
           <div class="logo-mark"><span class="logo-half"></span><span class="logo-circle"></span></div>
           <span>Audio Mix mastering<br>"by Regi mardianto"</span>
         </div>
-        <div class="pill-search">STUDIO ACCESS • PIN GATE</div>
+        <div class="pill-badge">STUDIO ACCESS • PIN GATE</div>
       </div>
 
       <div class="login-bento">
         <div class="login-hero-box">
           <div>
             <h1 class="display-font login-hero-title">AUDIO MIX<br>MASTERING</h1>
-            <div class="login-byline">"by Regi mardianto"</div>
+            <div style="font-size:1.1rem; font-weight:700; color:var(--accent-red); margin-top:6px;">"by Regi mardianto"</div>
           </div>
           <div class="asterisk-row">
             <span class="red-asterisk">✱</span>
             <span class="red-asterisk">✱</span>
             <span class="red-asterisk">✱</span>
-            <span class="display-font" style="font-size:clamp(1.6rem, 3vw, 2.5rem);">AUDITION LAB</span>
+            <span class="display-font" style="font-size:clamp(1.5rem, 3vw, 2.3rem);">AUDITION LAB</span>
           </div>
         </div>
 
         <div class="login-card-red">
-          <div class="login-card-top">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
             <span class="display-font" style="font-size:1.4rem;">HELLO!</span>
             <span class="black-dot"></span>
           </div>
 
           <p style="font-size:0.84rem; line-height:1.5;">
-            Masukkan nama editor dan <strong>PIN Sementara (1111)</strong> untuk membuka workstation koreksi audio & kalibrasi mixer eksternal real-time.
+            Masukkan nama editor dan <strong>PIN Akses (4 digit)</strong> untuk membuka workstation mixing & kalibrasi mixer.
           </p>
 
           <div>
             <input type="text" id="loginUserInput" class="login-field" value="Regi mardianto" placeholder="Nama Editor" />
-            <input type="password" id="loginPinInput" class="login-field pin-field" maxlength="4" placeholder="1111" inputmode="numeric" />
+            <input type="password" id="loginPinInput" class="login-field pin-field" value="" maxlength="4" placeholder="****" inputmode="numeric" autocomplete="new-password" />
             <button type="button" id="btnLoginSubmit" class="btn-login-submit">MASUK KE STUDIO →</button>
           </div>
 
@@ -886,12 +317,12 @@
         </div>
       </div>
 
-      <div style="font-size:0.74rem; color:var(--ink-muted); padding:10px 4px;">
-        Adobe Audition PC Auto-Correction • Real-Time External Mixer Monitor
+      <div style="font-size:0.73rem; color:var(--ink-muted); padding:10px 4px;">
+        Adobe Audition PC Auto-Correction • Real-Time Adjust & Download WAV / MP3
       </div>
     </section>
 
-    <!-- ==================== 2. MAIN WORKSPACE ==================== -->
+    <!-- 2. MAIN WORKSPACE -->
     <div id="appWorkspace">
       <header class="navbar">
         <div class="brand-logo">
@@ -901,42 +332,37 @@
 
         <nav class="nav-links">
           <button type="button" class="nav-btn active" data-view="studioView">MIXING LAB ></button>
-          <button type="button" class="nav-btn highlight-tab" data-view="liveMixerView">SETING MIXER LIVE ></button>
+          <button type="button" class="nav-btn live-tab" data-view="liveMixerView">SETING MIXER LIVE ></button>
           <button type="button" class="nav-btn" data-view="archiveView">RIWAYAT PROJECT (<span id="savedCount">0</span>) ></button>
           <button type="button" class="nav-btn" data-view="historyView">RIWAYAT LOGIN (<span id="loginHistCount">0</span>) ></button>
         </nav>
 
-        <div class="nav-right-group">
-          <div class="pill-search" id="activeUserPill">REGI MARDIANTO</div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div class="pill-badge" id="activeUserPill">REGI MARDIANTO</div>
           <button type="button" class="btn-logout" id="btnLogout">KELUAR</button>
         </div>
       </header>
 
-      <!-- ==================== VIEW 1: MAIN STUDIO ==================== -->
+      <!-- VIEW 1: MIXING STUDIO -->
       <div id="studioView" class="view-section active">
         <section class="hero-grid">
-          <div class="hero-title-wrap">
-            <div class="hero-top-row">
-              <h1 class="display-font hero-big-text">AUDIO MIX<br>MASTERING</h1>
-              <p class="hero-sub-copy">
-                <strong>"by Regi mardianto"</strong> — Koreksi otomatis parameter Adobe Audition PC untuk 1 Track gabungan maupun 2–10 Track dengan pilihan instrumen bebas per trek.
-              </p>
-            </div>
+          <div>
+            <h1 class="display-font hero-big-text">AUDIO MIX<br>MASTERING</h1>
             <div class="asterisk-row">
               <span class="red-asterisk">✱</span>
               <span class="red-asterisk">✱</span>
               <span class="red-asterisk">✱</span>
-              <span class="display-font" style="font-size:clamp(1.6rem, 3.2vw, 2.8rem);">"BY REGI MARDIANTO"</span>
+              <span class="display-font" style="font-size:clamp(1.4rem, 3vw, 2.4rem);">"BY REGI MARDIANTO"</span>
             </div>
           </div>
 
           <div class="red-hello-card">
-            <div class="red-hello-head">
-              <span>HELLO!</span>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="display-font" style="font-size:1.2rem;">HELLO!</span>
               <span class="black-dot"></span>
             </div>
-            <p id="statusSummaryText">
-              Mode aktif: <strong>Multitrack (10 Track)</strong>. Gunakan 2 dropdown di panel kanan untuk menentukan jumlah track aktif dan jenis instrumen yang terekam pada tiap trek.
+            <p style="font-size:0.78rem; line-height:1.45; margin-top:8px;">
+              Sesuaikan tiap koreksi menggunakan slider <strong>Adjust</strong> di panel kanan, dengarkan hasilnya, lalu unduh file akhir dalam format <strong>.WAV</strong> atau <strong>.MP3</strong>.
             </p>
           </div>
         </section>
@@ -945,326 +371,188 @@
           <!-- KOLOM KIRI -->
           <div class="left-stack">
             <div class="dual-cards">
-              <!-- PILIHAN 1 TRACK VS MULTITRACK -->
               <div class="bento-tile tile-sand">
                 <div>
-                  <div class="arrow-badge">↙</div>
-                  <strong style="font-size:0.84rem; text-transform:uppercase; display:block;">1. Mode Sesi Rekaman</strong>
-                  <small style="font-size:0.73rem; color:#2E2C28;">Pilih struktur trek Audition PC:</small>
-
-                  <div class="mode-switch-group">
-                    <button type="button" class="mode-option" id="btnModeSingle">
-                      1 TRACK GABUNGAN<br>
-                      <span style="font-weight:500; font-size:0.69rem;">Vokal + Instrumen menyatu (1 Track)</span>
-                    </button>
-                    <button type="button" class="mode-option active" id="btnModeMulti">
-                      MULTITRACK (2 – 10 TRACK)<br>
-                      <span style="font-weight:500; font-size:0.69rem;">Vokal & instrumen terpisah per trek</span>
-                    </button>
-                  </div>
+                  <strong style="font-size:0.82rem; text-transform:uppercase;">1. Mode Sesi Rekaman</strong>
+                  <button type="button" class="mode-option" id="btnModeSingle">1 TRACK GABUNGAN</button>
+                  <button type="button" class="mode-option active" id="btnModeMulti">MULTITRACK (2 – 10 TRACK)</button>
                 </div>
-                <div class="tile-dots"><span></span><span></span><span></span></div>
+                <div style="font-size:0.7rem; color:#2E2C28;">Pilih struktur trek Audition</div>
               </div>
 
-              <!-- UPLOAD SAMPEL AUDIO -->
               <div class="bento-tile tile-red">
                 <div>
-                  <div class="arrow-badge">↙</div>
-                  <strong style="font-size:0.84rem; text-transform:uppercase; display:block;">2. Analisis File Audio</strong>
-                  <small style="font-size:0.73rem; opacity:0.92;">Upload rekaman (.WAV / .MP3):</small>
-
+                  <strong style="font-size:0.82rem; text-transform:uppercase;">2. Upload File Audio</strong>
                   <label class="upload-label" for="audioFileInput">
-                    <strong style="font-size:0.8rem;">+ PILIH FILE AUDIO MENTAH</strong>
-                    <small id="fileNameLabel" style="display:block; font-size:0.69rem; margin-top:4px;">Belum ada file (Sinyal standar aktif)</small>
+                    <strong style="font-size:0.78rem;">+ PILIH FILE AUDIO MENTAH</strong>
+                    <small id="fileNameLabel" style="display:block; font-size:0.68rem; margin-top:4px;">Belum ada file (.WAV / .MP3)</small>
                     <input type="file" id="audioFileInput" accept="audio/*" />
                   </label>
                 </div>
-                <div class="tile-dots"><span></span><span></span><span></span></div>
+                <div style="font-size:0.7rem; opacity:0.9;">Analisis, Adjust & Download</div>
               </div>
             </div>
 
-            <!-- PILL BAR PRESET GENRE -->
             <div class="category-pill-bar" id="genrePillBar">
               <button type="button" class="cat-item active" data-genre="acoustic_cover">ACOUSTIC & VOCAL</button>
-              <span class="mini-star">✱</span>
-              <button type="button" class="cat-item" data-genre="karaoke_live">LIVE STREAM / KARAOKE</button>
-              <span class="mini-star">✱</span>
-              <button type="button" class="cat-item" data-genre="full_band">FULL BAND / POP</button>
-              <span class="mini-star">✱</span>
-              <button type="button" class="cat-item" data-genre="voiceover">VOICE OVER / IKLAN</button>
+              <span style="color:var(--accent-red); font-weight:900;">✱</span>
+              <button type="button" class="cat-item" data-genre="karaoke_live">KARAOKE / LIVE</button>
+              <span style="color:var(--accent-red); font-weight:900;">✱</span>
+              <button type="button" class="cat-item" data-genre="full_band">FULL BAND</button>
+              <span style="color:var(--accent-red); font-weight:900;">✱</span>
+              <button type="button" class="cat-item" data-genre="voiceover">VOICE OVER</button>
             </div>
 
-            <!-- AUDIO WAVEFORM & DIAGNOSTIC MONITOR -->
             <div class="monitor-card">
-              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                <strong style="font-size:0.82rem; text-transform:uppercase;">3. Real-Time Waveform & A/B Preview</strong>
-                <span class="mono" id="audioModeBadge" style="font-size:0.73rem; font-weight:700; color:var(--accent-red);">BYPASS (MENTAH)</span>
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                <strong style="font-size:0.8rem; text-transform:uppercase;">3. Waveform, Preview & Download</strong>
+                <span class="mono" id="audioModeBadge" style="font-size:0.72rem; font-weight:700; color:#1B6B3A;">KOREKSI AKTIF</span>
               </div>
 
-              <canvas id="waveCanvas" class="scope-canvas" width="760" height="160"></canvas>
+              <canvas id="waveCanvas" class="scope-canvas" width="760" height="140"></canvas>
 
-              <div class="audio-controls">
+              <div class="btn-row">
                 <button type="button" class="btn-ink" id="btnPlayPause">PLAY SAMPLE</button>
-                <button type="button" class="btn-outline" id="btnToggleFX">AKTIFKAN KOREKSI (A/B)</button>
-                <button type="button" class="btn-outline" id="btnReanalyze">SCAN ULANG</button>
+                <button type="button" class="btn-outline active" id="btnToggleFX">BYPASS KOREKSI</button>
+                <button type="button" class="btn-outline" id="btnResetAdjust">RESET ADJUST</button>
+              </div>
+
+              <div class="export-bar">
+                <div>
+                  <strong style="font-size:0.74rem; text-transform:uppercase; display:block;">Download Hasil Setelah Koreksi:</strong>
+                  <small id="exportStatusText" style="font-size:0.69rem; color:var(--ink-muted);">Termasuk seluruh pengaturan slider Adjust</small>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="btn-green" id="btnDownloadWav">⬇ DOWNLOAD .WAV</button>
+                  <button type="button" class="btn-red" id="btnDownloadMp3">⬇ DOWNLOAD .MP3</button>
+                </div>
               </div>
 
               <div class="metrics-strip">
-                <div class="m-box">
-                  <span>Peak Level</span>
-                  <strong id="mPeak">-6.4 dBFS</strong>
-                  <small id="mPeakNote">Headroom Aman</small>
-                </div>
-                <div class="m-box">
-                  <span>Loudness (RMS)</span>
-                  <strong id="mRms">-18.2 dB</strong>
-                  <small id="mRmsNote">Standar Rekaman</small>
-                </div>
-                <div class="m-box">
-                  <span>Noise Floor</span>
-                  <strong id="mNoise">-54.0 dB</strong>
-                  <small id="mNoiseNote">Desis Mixer Rendah</small>
-                </div>
-                <div class="m-box">
-                  <span>Tone Balance</span>
-                  <strong id="mTone">Warm / Mid</strong>
-                  <small id="mToneNote">Cut 260Hz</small>
-                </div>
+                <div class="m-box"><span>Peak</span><strong id="mPeak">-6.4 dBFS</strong><small id="mPeakNote">Aman</small></div>
+                <div class="m-box"><span>RMS</span><strong id="mRms">-18.2 dB</strong><small id="mRmsNote">Standar</small></div>
+                <div class="m-box"><span>Noise Floor</span><strong id="mNoise">-54.0 dB</strong><small id="mNoiseNote">Bersih</small></div>
+                <div class="m-box"><span>Tone</span><strong id="mTone">Balanced</strong><small id="mToneNote">Mid Clear</small></div>
               </div>
             </div>
           </div>
 
-          <!-- KOLOM KANAN: 2 DROPDOWN & EFFECTS RACK -->
+          <!-- KOLOM KANAN: ADJUSTABLE RACK -->
           <div class="right-sand-panel">
             <div class="right-header">
-              <h2 class="display-font">DISCOVER YOUR<br>AUDITION RACK</h2>
+              <h2 class="display-font" style="font-size:1.55rem;">ADJUSTABLE<br>AUDITION RACK</h2>
               <button type="button" class="btn-ink" id="btnCopyRack">SALIN RESEP</button>
             </div>
 
-            <!-- PANEL 2 DROPDOWN: 1. JUMLAH TRACK | 2. PILIHAN INSTRUMEN PER TRACK -->
             <div class="multitrack-bar" id="multitrackPanel">
               <div class="dual-dropdown-grid">
                 <div class="dd-group">
-                  <label for="trackCountSelect">1. Jumlah Track Aktif:</label>
+                  <label for="trackCountSelect">1. Jumlah Track:</label>
                   <select id="trackCountSelect" class="studio-select">
-                    <option value="2">2 Tracks Aktif</option>
-                    <option value="3">3 Tracks Aktif</option>
-                    <option value="4">4 Tracks Aktif</option>
-                    <option value="5">5 Tracks Aktif</option>
-                    <option value="6">6 Tracks Aktif</option>
-                    <option value="7">7 Tracks Aktif</option>
-                    <option value="8">8 Tracks Aktif</option>
-                    <option value="9">9 Tracks Aktif</option>
-                    <option value="10" selected>10 Tracks Aktif</option>
+                    <option value="2">2 Tracks</option>
+                    <option value="3">3 Tracks</option>
+                    <option value="4">4 Tracks</option>
+                    <option value="5">5 Tracks</option>
+                    <option value="6">6 Tracks</option>
+                    <option value="7">7 Tracks</option>
+                    <option value="8">8 Tracks</option>
+                    <option value="9">9 Tracks</option>
+                    <option value="10" selected>10 Tracks</option>
                   </select>
                 </div>
-
                 <div class="dd-group">
-                  <label for="trackInstrumentSelect" id="instDropdownLabel">2. Instrumen pada Track 1:</label>
+                  <label for="trackInstrumentSelect" id="instDropdownLabel">2. Instrumen Track 1:</label>
                   <select id="trackInstrumentSelect" class="studio-select red-select"></select>
                 </div>
               </div>
-
               <div class="track-pills-grid" id="trackPillsGrid"></div>
             </div>
 
-            <!-- DAFTAR EFEK ADOBE AUDITION -->
             <div class="rack-container" id="rackContainer"></div>
 
-            <!-- SIMPAN PROJECT / SETTING -->
             <div class="save-bar">
-              <input type="text" id="presetNameInput" class="name-input" placeholder="Nama Project / Setting (mis. Cover Lagu 2 Track)" />
+              <input type="text" id="presetNameInput" class="name-input" placeholder="Nama Project / Setting" />
               <button type="button" class="btn-red" id="btnSavePreset">SIMPAN PROJECT</button>
             </div>
           </div>
         </section>
       </div>
 
-      <!-- ==================== VIEW 2: SETING MIXER EXTERNAL REAL-TIME ==================== -->
+      <!-- VIEW 2: SETING MIXER LIVE -->
       <div id="liveMixerView" class="view-section">
-        <section class="hero-grid">
-          <div class="hero-title-wrap">
-            <div class="hero-top-row">
-              <h1 class="display-font hero-big-text">EXTERNAL MIXER<br>LIVE MONITOR</h1>
-              <p class="hero-sub-copy">
-                Kalibrasi knob fisik mixer (Aibedo KP4 / mixer USB apapun) secara <strong>real-time</strong> sebelum menekan tombol Record di Adobe Audition.
-              </p>
-            </div>
-            <div class="asterisk-row">
-              <span class="red-asterisk">✱</span>
-              <span class="red-asterisk">✱</span>
-              <span class="red-asterisk">✱</span>
-              <span class="display-font" style="font-size:clamp(1.5rem, 3vw, 2.5rem);">PRE-RECORD CHECK</span>
-            </div>
+        <div class="monitor-card" style="margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <h2 class="display-font" style="font-size:1.5rem;">EXTERNAL MIXER LIVE MONITOR</h2>
+            <span class="mono" id="liveSignalStatus" style="font-size:0.74rem; font-weight:700; color:var(--accent-red);">STANDBY</span>
           </div>
-
-          <div class="red-hello-card">
-            <div class="red-hello-head">
-              <span>LIVE INPUT</span>
-              <span class="black-dot"></span>
-            </div>
-            <p id="liveAdviceBanner">
-              Klik <strong>Mulai Dengar Input Mixer</strong>, pilih sumber audio yang sedang dicek (1 per 1 atau Full Instrumen + Vokal), lalu mainkan/nyanyikan sebentar untuk melihat koreksi knob fisik mixer.
-            </p>
+          <div class="btn-row" style="margin-top:12px;">
+            <button type="button" class="mode-option active" style="width:auto;" id="btnCheckSingle">CEK 1 SUMBER</button>
+            <button type="button" class="mode-option" style="width:auto;" id="btnCheckFull">FULL VOKAL + INSTRUMEN</button>
           </div>
-        </section>
-
-        <section class="main-bento">
-          <!-- KIRI: KONTROL DEVICE, PILIHAN 1 PER 1 VS FULL, & LIVE SPECTRUM -->
-          <div class="left-stack">
-            <div class="dual-cards">
-              <!-- PILIHAN CEK 1 PER 1 VS FULL -->
-              <div class="bento-tile tile-sand">
-                <div>
-                  <div class="arrow-badge">↙</div>
-                  <strong style="font-size:0.84rem; text-transform:uppercase; display:block;">1. Mode Pengecekan Sumber</strong>
-                  <small style="font-size:0.73rem; color:#2E2C28;">Pilih cek satu per satu atau gabungan:</small>
-
-                  <div class="mode-switch-group">
-                    <button type="button" class="mode-option active" id="btnCheckSingle">
-                      CEK PER 1 INSTRUMEN / VOKAL<br>
-                      <span style="font-weight:500; font-size:0.69rem;">Kalibrasi channel mixer satu per satu</span>
-                    </button>
-                    <button type="button" class="mode-option" id="btnCheckFull">
-                      FULL INSTRUMEN + VOKAL<br>
-                      <span style="font-weight:500; font-size:0.69rem;">Cek keseimbangan keseluruhan mix</span>
-                    </button>
-                  </div>
-
-                  <div id="singleSourcePickerWrap" style="margin-top:10px;">
-                    <label for="liveSingleSourceSelect" style="font-size:0.7rem; font-weight:700; text-transform:uppercase; display:block; margin-bottom:4px;">Pilih Sumber yang Sedang Dicek:</label>
-                    <select id="liveSingleSourceSelect" class="studio-select red-select">
-                      <option value="vocal">1. Vokal Utama (Mic Channel 1/2)</option>
-                      <option value="guitar_nylon">2. Gitar Nilon / Akustik (Channel 3/4)</option>
-                      <option value="guitar_electric">3. Gitar Elektrik / Melodi</option>
-                      <option value="bass">4. Bass Guitar / Synth Bass</option>
-                      <option value="keys">5. Keyboard / Piano / MIDI</option>
-                      <option value="percussion">6. Cajon / Drum / Perkusi</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="tile-dots"><span></span><span></span><span></span></div>
-              </div>
-
-              <!-- KONEKSI INPUT MIXER PC -->
-              <div class="bento-tile tile-red">
-                <div>
-                  <div class="arrow-badge">↙</div>
-                  <strong style="font-size:0.84rem; text-transform:uppercase; display:block;">2. Input Mixer ke PC</strong>
-                  <small style="font-size:0.73rem; opacity:0.92;">Pilih perangkat USB Audio / Line-In:</small>
-
-                  <div style="margin-top:10px;">
-                    <select id="audioInputDeviceSelect" class="studio-select" style="margin-bottom:10px;">
-                      <option value="">Default Input PC / USB Mixer</option>
-                    </select>
-                    <button type="button" class="btn-ink" id="btnStartLiveMonitor" style="width:100%;">MULAI DENGAR MIXER</button>
-                    <div style="margin-top:8px; display:flex; align-items:center; gap:6px; font-size:0.72rem;">
-                      <input type="checkbox" id="chkHeadphoneMonitor" />
-                      <label for="chkHeadphoneMonitor">Kirim suara ke speaker/headphone PC (Gunakan earphone agar tidak feedback)</label>
-                    </div>
-                  </div>
-                </div>
-                <div class="tile-dots"><span></span><span></span><span></span></div>
-              </div>
-            </div>
-
-            <!-- LIVE LEVEL METER & SPECTRUM -->
-            <div class="monitor-card">
-              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                <strong style="font-size:0.82rem; text-transform:uppercase;">3. Real-Time Mixer Signal & Spectrum</strong>
-                <span class="mono" id="liveSignalStatus" style="font-size:0.74rem; font-weight:700; color:var(--accent-red);">STANDBY (BELUM AKTIF)</span>
-              </div>
-
-              <div class="live-meter-bar">
-                <div class="live-meter-fill" id="liveMeterFill"></div>
-              </div>
-
-              <canvas id="liveSpectrumCanvas" class="scope-canvas" width="760" height="150"></canvas>
-
-              <div class="metrics-strip">
-                <div class="m-box">
-                  <span>Live Peak</span>
-                  <strong id="livePeakDb">-60.0 dBFS</strong>
-                  <small id="livePeakStatus">Menunggu sinyal</small>
-                </div>
-                <div class="m-box">
-                  <span>Max Peak Hold</span>
-                  <strong id="liveMaxHold">-60.0 dBFS</strong>
-                  <small id="liveHoldStatus">Target: -6 s/d -12 dB</small>
-                </div>
-                <div class="m-box">
-                  <span>Noise / Desis</span>
-                  <strong id="liveNoiseFloor">-65.0 dB</strong>
-                  <small id="liveNoiseStatus">Diamkan instrumen 2 dtk</small>
-                </div>
-                <div class="m-box">
-                  <span>Keseimbangan</span>
-                  <strong id="liveFreqBalance">Netral</strong>
-                  <small id="liveFreqNote">Low / Mid / High</small>
-                </div>
-              </div>
-              <div style="margin-top:10px;">
-                <button type="button" class="btn-outline" id="btnResetPeakHold">RESET PEAK HOLD</button>
-              </div>
-            </div>
+          <div id="singleSourcePickerWrap" style="max-width:340px; margin-bottom:10px;">
+            <select id="liveSingleSourceSelect" class="studio-select red-select">
+              <option value="vocal">Vokal Utama (Mic)</option>
+              <option value="guitar_nylon">Gitar Nilon / Akustik</option>
+              <option value="guitar_electric">Gitar Elektrik</option>
+              <option value="bass">Bass</option>
+              <option value="keys">Keyboard / Piano</option>
+              <option value="percussion">Cajon / Perkusi</option>
+            </select>
           </div>
-
-          <!-- KANAN: REKOMENDASI POSISI KNOB FISIK MIXER -->
-          <div class="right-sand-panel">
-            <div class="right-header">
-              <h2 class="display-font">REKOMENDASI<br>KNOB MIXER FISIK</h2>
-              <span class="fx-badge" id="liveTargetLabel">1 SUMBER: VOKAL UTAMA</span>
-            </div>
-
-            <p style="font-size:0.8rem; line-height:1.45; margin-bottom:12px;" id="liveCalibrationDesc">
-              Atur posisi tombol putar (knob) pada channel mixer kamu sesuai panduan di bawah agar sinyal masuk ke Adobe Audition bersih, tebal, dan tidak pecah (clipping):
-            </p>
-
-            <div class="mixer-knob-grid" id="mixerKnobGrid"></div>
-
-            <div class="fx-card" style="margin-top:14px;">
-              <div class="fx-head">
-                <strong>DIAGNOSA REAL-TIME DARI SINYAL MASUK</strong>
-                <span class="fx-badge">AUTO-DETECT</span>
-              </div>
-              <p class="fx-tip" id="liveRealtimeDiagnosis">
-                Belum ada sinyal masuk. Klik <strong>Mulai Dengar Mixer</strong>, lalu bunyikan vokal atau instrumen selama 3–5 detik.
-              </p>
-            </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <select id="audioInputDeviceSelect" class="studio-select" style="max-width:300px;">
+              <option value="">Default Input Mixer / PC</option>
+            </select>
+            <button type="button" class="btn-ink" id="btnStartLiveMonitor">MULAI DENGAR MIXER</button>
+            <button type="button" class="btn-outline" id="btnResetPeakHold">RESET PEAK</button>
+            <label style="font-size:0.72rem; display:flex; align-items:center; gap:5px;">
+              <input type="checkbox" id="chkHeadphoneMonitor" /> Monitor ke Earphone
+            </label>
           </div>
-        </section>
+          <div class="live-meter-bar"><div class="live-meter-fill" id="liveMeterFill"></div></div>
+          <canvas id="liveSpectrumCanvas" class="scope-canvas" width="760" height="130"></canvas>
+          <div class="metrics-strip">
+            <div class="m-box"><span>Live Peak</span><strong id="livePeakDb">-60.0 dBFS</strong><small id="livePeakStatus">Siap</small></div>
+            <div class="m-box"><span>Max Hold</span><strong id="liveMaxHold">-60.0 dBFS</strong><small id="liveHoldStatus">Target -6..-12 dB</small></div>
+            <div class="m-box"><span>Noise</span><strong id="liveNoiseFloor">-65.0 dB</strong><small id="liveNoiseStatus">Bersih</small></div>
+            <div class="m-box"><span>Tone</span><strong id="liveFreqBalance">Netral</strong><small id="liveFreqNote">Low/Mid/High</small></div>
+          </div>
+        </div>
+
+        <div class="right-sand-panel">
+          <div class="right-header">
+            <h2 class="display-font" style="font-size:1.4rem;">REKOMENDASI KNOB MIXER</h2>
+            <span class="fx-badge" id="liveTargetLabel">1 SUMBER: VOKAL UTAMA</span>
+          </div>
+          <p style="font-size:0.78rem; margin-bottom:10px;" id="liveCalibrationDesc"></p>
+          <div class="mixer-knob-grid" id="mixerKnobGrid"></div>
+          <div class="fx-card" style="margin-top:12px;">
+            <div class="fx-head"><strong>DIAGNOSA REAL-TIME</strong><span class="fx-badge">AUTO</span></div>
+            <p class="fx-tip" id="liveRealtimeDiagnosis">Klik Mulai Dengar Mixer lalu mainkan vokal/instrumen.</p>
+          </div>
+        </div>
       </div>
 
-      <!-- ==================== VIEW 3: RIWAYAT PROJECT / SETTING SEBELUMNYA ==================== -->
+      <!-- VIEW 3: RIWAYAT PROJECT -->
       <div id="archiveView" class="view-section">
         <div class="monitor-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-            <h2 class="display-font" style="font-size:1.7rem;">RIWAYAT PROJECT & SETTING SEBELUMNYA</h2>
-            <button type="button" class="btn-outline" id="btnClearSaved">HAPUS SEMUA PROJECT</button>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h2 class="display-font" style="font-size:1.5rem;">RIWAYAT PROJECT</h2>
+            <button type="button" class="btn-outline" id="btnClearSaved">HAPUS SEMUA</button>
           </div>
-          <p style="font-size:0.82rem; color:var(--ink-muted); margin-top:6px;">
-            Klik <strong>Muat ke Studio</strong> untuk memulihkan kembali seluruh pengaturan 1-Track atau Multitrack (beserta pilihan instrumen tiap track) sebelumnya.
-          </p>
           <div class="archive-grid" id="savedArchiveGrid"></div>
         </div>
       </div>
 
-      <!-- ==================== VIEW 4: RIWAYAT LOGIN ==================== -->
+      <!-- VIEW 4: RIWAYAT LOGIN -->
       <div id="historyView" class="view-section">
         <div class="monitor-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-            <h2 class="display-font" style="font-size:1.7rem;">RIWAYAT LOGIN STUDIO</h2>
-            <button type="button" class="btn-outline" id="btnClearLoginHist">BERSIHKAN RIWAYAT</button>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h2 class="display-font" style="font-size:1.5rem;">RIWAYAT LOGIN</h2>
+            <button type="button" class="btn-outline" id="btnClearLoginHist">BERSIHKAN</button>
           </div>
           <table class="history-table">
-            <thead>
-              <tr>
-                <th>Waktu Masuk</th>
-                <th>Nama Editor</th>
-                <th>Perangkat</th>
-                <th>Status</th>
-              </tr>
-            </thead>
+            <thead><tr><th>Waktu</th><th>Editor</th><th>Perangkat</th><th>Status</th></tr></thead>
             <tbody id="loginHistoryBody"></tbody>
           </table>
         </div>
@@ -1272,14 +560,12 @@
     </div>
   </div>
 
-  <div id="toast" class="toast">Tersimpan</div>
-
-  <script>
+  <div id="toast" class="toast">Tersimpan</div><script>
     (function () {
       var VALID_PIN = "1111";
-      var KEY_SESSION = "regi_audiomix_session_v2";
-      var KEY_LOGIN_HIST = "regi_audiomix_login_hist_v2";
-      var KEY_SAVED = "regi_audiomix_projects_v2";
+      var KEY_SESSION = "regi_audiomix_session_full_v1";
+      var KEY_LOGIN_HIST = "regi_audiomix_login_hist_full_v1";
+      var KEY_SAVED = "regi_audiomix_projects_full_v1";
       var memFallback = {};
 
       function getStore(k) {
@@ -1292,154 +578,61 @@
         try { window.localStorage.removeItem(k); } catch (e) { delete memFallback[k]; }
       }
 
-      /* ==================== DATABASE PROFIL INSTRUMEN & VOKAL ==================== */
-      var INSTRUMENT_CATALOG = {
-        lead_vocal: {
-          code: "lead_vocal",
-          label: "Lead Vocal (Vokal Utama)",
-          short: "Lead Vocal",
-          pan: "Center (0%)", targetFader: "-2.0 dB",
-          hpf: "85 Hz (18dB/oct)", mudCut: "-3.5 dB @ 260 Hz (Q 2.2)", airBoost: "+2.5 dB @ 8.5 kHz",
-          compThresh: "-18 dB", compRatio: "3.5 : 1", attack: "12 ms", release: "90 ms",
-          deEsser: "6200 Hz (Thresh -22 dB)", reverb: "Studio Reverb (Wet 12%)",
-          tip: "Fokus utama mix. Potong frekuensi rendah di bawah 85 Hz agar bebas dari dentuman mic."
-        },
-        backing_vocal: {
-          code: "backing_vocal",
-          label: "Backing Vocal / Harmoni",
-          short: "Backing Voc",
-          pan: "Left 25% / Right 25%", targetFader: "-7.5 dB",
-          hpf: "120 Hz (24dB/oct)", mudCut: "-4.0 dB @ 320 Hz", airBoost: "+1.5 dB @ 10 kHz",
-          compThresh: "-20 dB", compRatio: "4.0 : 1", attack: "8 ms", release: "80 ms",
-          deEsser: "6500 Hz (Thresh -20 dB)", reverb: "Hall Reverb (Wet 22%)",
-          tip: "Tipiskan area mid agar tidak menumpuk dengan Lead Vocal."
-        },
-        guitar_nylon: {
-          code: "guitar_nylon",
-          label: "Gitar Nilon / Akustik Utama",
-          short: "Gitar Nilon",
-          pan: "Right 22% (atau L/R Stereo)", targetFader: "-4.5 dB",
-          hpf: "90 Hz (18dB/oct)", mudCut: "-4.5 dB @ 210 Hz (Body Boom)", airBoost: "+2.0 dB @ 5.5 kHz (Petikan)",
-          compThresh: "-16 dB", compRatio: "2.8 : 1", attack: "22 ms", release: "110 ms",
-          deEsser: "Bypass", reverb: "Room Ambience (Wet 14%)",
-          tip: "Attack compressor agak lambat (22 ms) agar transient petikan senar nilon tetap natural."
-        },
-        guitar_rhythm: {
-          code: "guitar_rhythm",
-          label: "Gitar Ritmik / Strumming",
-          short: "Gitar Ritmik",
-          pan: "Left 28%", targetFader: "-6.0 dB",
-          hpf: "105 Hz (18dB/oct)", mudCut: "-3.5 dB @ 240 Hz", airBoost: "+2.0 dB @ 4.8 kHz",
-          compThresh: "-17 dB", compRatio: "3.2 : 1", attack: "16 ms", release: "95 ms",
-          deEsser: "Bypass", reverb: "Room Ambience (Wet 12%)",
-          tip: "Geser berlawanan arah Pan dengan gitar utama agar lebar stereo terasa seimbang."
-        },
-        bass: {
-          code: "bass",
-          label: "Bass Guitar / Synth Bass",
-          short: "Bass",
-          pan: "Center (0%)", targetFader: "-5.0 dB",
-          hpf: "35 Hz (24dB/oct)", mudCut: "-3.0 dB @ 250 Hz", airBoost: "+2.0 dB @ 850 Hz (Definisi)",
-          compThresh: "-15 dB", compRatio: "4.5 : 1", attack: "18 ms", release: "100 ms",
-          deEsser: "Bypass", reverb: "Dry (0% Reverb)",
-          tip: "Jaga tetap di Center (Mono) dan berikan ruang di sekitar 60-100 Hz."
-        },
-        kick_cajon: {
-          code: "kick_cajon",
-          label: "Kick Drum / Low Cajon",
-          short: "Kick/Cajon",
-          pan: "Center (0%)", targetFader: "-4.0 dB",
-          hpf: "40 Hz (18dB/oct)", mudCut: "-4.0 dB @ 350 Hz (Boxy)", airBoost: "+2.5 dB @ 65 Hz (Punch)",
-          compThresh: "-14 dB", compRatio: "4.0 : 1", attack: "25 ms", release: "75 ms",
-          deEsser: "Bypass", reverb: "Dry (0% Reverb)",
-          tip: "Cut area 300-400 Hz untuk menghilangkan suara kardus/mendem."
-        },
-        snare_perc: {
-          code: "snare_perc",
-          label: "Snare / Shaker / Hi-Hat",
-          short: "Snare/Perc",
-          pan: "Left 15% – Right 30%", targetFader: "-6.5 dB",
-          hpf: "110 Hz (18dB/oct)", mudCut: "-2.5 dB @ 450 Hz", airBoost: "+3.0 dB @ 7.5 kHz (Crisp)",
-          compThresh: "-16 dB", compRatio: "3.2 : 1", attack: "15 ms", release: "85 ms",
-          deEsser: "Bypass", reverb: "Plate Reverb (Wet 16%)",
-          tip: "Geser Pan sedikit ke samping agar memberi ruang bagi vokal di tengah."
-        },
-        piano_keys: {
-          code: "piano_keys",
-          label: "Piano / Electric Keys / Rhodes",
-          short: "Piano/Keys",
-          pan: "Left 35%", targetFader: "-7.0 dB",
-          hpf: "100 Hz (18dB/oct)", mudCut: "-3.5 dB @ 280 Hz", airBoost: "+1.5 dB @ 4.5 kHz",
-          compThresh: "-18 dB", compRatio: "2.5 : 1", attack: "20 ms", release: "120 ms",
-          deEsser: "Bypass", reverb: "Stereo Chorus / Room (15%)",
-          tip: "Seimbangkan posisinya berlawanan arah Pan dengan gitar."
-        },
-        pad_strings: {
-          code: "pad_strings",
-          label: "Warm Pad / Strings",
-          short: "Pad/Strings",
-          pan: "Wide Stereo (L/R 55%)", targetFader: "-10.5 dB",
-          hpf: "140 Hz (24dB/oct)", mudCut: "-4.0 dB @ 300 Hz", airBoost: "-1.5 dB @ 6 kHz (Soft)",
-          compThresh: "-22 dB", compRatio: "2.5 : 1", attack: "35 ms", release: "160 ms",
-          deEsser: "Bypass", reverb: "Large Hall (Wet 28%)",
-          tip: "Berfungsi mengisi latar belakang secara halus tanpa menutupi artikulasi vokal."
-        },
-        lead_melody: {
-          code: "lead_melody",
-          label: "Lead Guitar / Solo Melodi",
-          short: "Lead Melody",
-          pan: "Right 18%", targetFader: "-5.5 dB",
-          hpf: "110 Hz (18dB/oct)", mudCut: "-2.5 dB @ 240 Hz", airBoost: "+3.0 dB @ 3.2 kHz (Presence)",
-          compThresh: "-16 dB", compRatio: "3.5 : 1", attack: "14 ms", release: "95 ms",
-          deEsser: "Bypass", reverb: "Delay 1/4 Note + Reverb (18%)",
-          tip: "Angkat sedikit di 3 kHz saat bagian solo agar menembus di atas instrumen pengiring."
-        },
-        fx_ambience: {
-          code: "fx_ambience",
-          label: "Ambience / Transition FX",
-          short: "FX/Ambience",
-          pan: "Wide Stereo (L/R 70%)", targetFader: "-12.0 dB",
-          hpf: "180 Hz (24dB/oct)", mudCut: "-3.0 dB @ 400 Hz", airBoost: "+2.0 dB @ 11 kHz",
-          compThresh: "-20 dB", compRatio: "3.0 : 1", attack: "20 ms", release: "140 ms",
-          deEsser: "Bypass", reverb: "Long Tail Reverb (Wet 35%)",
-          tip: "Jaga volume tetap rendah (-12 dB) sebagai pemanis transisi antar bagian lagu."
-        }
+      /* ==================== STATE PARAMETER ADJUSTABLE ==================== */
+      var correctionParams = {
+        inputGainDb: 1.5,
+        hpfFreq: 85,
+        mudCutDb: -3.5,
+        presenceDb: 2.5,
+        airDb: 2.0,
+        compThreshDb: -18,
+        compRatio: 3.5,
+        outputBoostDb: 1.5
       };
 
-      var DEFAULT_TRACK_ASSIGNMENTS = [
-        "lead_vocal",
-        "guitar_nylon",
-        "bass",
-        "kick_cajon",
-        "snare_perc",
-        "piano_keys",
-        "backing_vocal",
-        "pad_strings",
-        "lead_melody",
-        "fx_ambience"
-      ];
+      function resetCorrectionParamsToDefault() {
+        var autoGain = audioMetrics.peakDb < -14 ? 5.5 : (audioMetrics.peakDb > -2 ? -3.0 : 1.5);
+        correctionParams = {
+          inputGainDb: autoGain,
+          hpfFreq: 85,
+          mudCutDb: -3.5,
+          presenceDb: 2.5,
+          airDb: 2.0,
+          compThreshDb: -18,
+          compRatio: 3.5,
+          outputBoostDb: 1.5
+        };
+      }
 
+      /* ==================== KATALOG INSTRUMEN ==================== */
+      var INSTRUMENT_CATALOG = {
+        lead_vocal: { code: "lead_vocal", label: "Lead Vocal", short: "Lead Voc", pan: "Center (0%)", fader: "-2.0 dB", hpf: 85, mud: -3.5, pres: 2.5, air: 2.0, th: -18, ratio: 3.5, tip: "Fokus utama vokal; potong low-end di bawah 85 Hz." },
+        backing_vocal: { code: "backing_vocal", label: "Backing Vocal", short: "Backing", pan: "L 25% / R 25%", fader: "-7.5 dB", hpf: 120, mud: -4.0, pres: 1.0, air: 1.5, th: -20, ratio: 4.0, tip: "Tipiskan mid agar tidak menumpuk dengan Lead Vocal." },
+        guitar_nylon: { code: "guitar_nylon", label: "Gitar Nilon / Akustik", short: "Gitar Nilon", pan: "Right 22%", fader: "-4.5 dB", hpf: 90, mud: -4.5, pres: 1.5, air: 2.0, th: -16, ratio: 2.8, tip: "Jaga petikan senar tetap natural dan kurangi 260 Hz mendem." },
+        guitar_rhythm: { code: "guitar_rhythm", label: "Gitar Ritmik", short: "Ritmik", pan: "Left 28%", fader: "-6.0 dB", hpf: 105, mud: -3.5, pres: 2.0, air: 1.5, th: -17, ratio: 3.2, tip: "Seimbangkan arah pan berlawanan dengan gitar utama." },
+        bass: { code: "bass", label: "Bass Guitar", short: "Bass", pan: "Center (0%)", fader: "-5.0 dB", hpf: 35, mud: -3.0, pres: 2.0, air: -1.0, th: -15, ratio: 4.5, tip: "Posisi Center dan komposisi low stabil." },
+        kick_cajon: { code: "kick_cajon", label: "Kick / Cajon", short: "Kick/Cajon", pan: "Center (0%)", fader: "-4.0 dB", hpf: 40, mud: -4.0, pres: 1.5, air: 0.5, th: -14, ratio: 4.0, tip: "Cut area 260–350 Hz agar tidak terdengar seperti kardus." },
+        snare_perc: { code: "snare_perc", label: "Snare / Perkusi", short: "Perc", pan: "R 25%", fader: "-6.5 dB", hpf: 110, mud: -2.5, pres: 2.0, air: 3.0, th: -16, ratio: 3.2, tip: "Beri ruang di high/air untuk crisp perkusi." },
+        piano_keys: { code: "piano_keys", label: "Piano / Keys", short: "Keys", pan: "Left 35%", fader: "-7.0 dB", hpf: 100, mud: -3.5, pres: 1.5, air: 1.5, th: -18, ratio: 2.5, tip: "Seimbangkan stereo agar tidak menutup vokal." },
+        pad_strings: { code: "pad_strings", label: "Pad / Strings", short: "Pad", pan: "Wide Stereo", fader: "-10.5 dB", hpf: 140, mud: -4.0, pres: -1.0, air: 1.0, th: -22, ratio: 2.5, tip: "Latar belakang halus di bawah vokal." },
+        lead_melody: { code: "lead_melody", label: "Lead Melodi", short: "Melodi", pan: "Right 18%", fader: "-5.5 dB", hpf: 110, mud: -2.5, pres: 3.0, air: 2.0, th: -16, ratio: 3.5, tip: "Angkat presence sekitar 3.2 kHz untuk bagian melodi." },
+        fx_ambience: { code: "fx_ambience", label: "Ambience / FX", short: "FX", pan: "Wide Stereo", fader: "-12.0 dB", hpf: 180, mud: -3.0, pres: 0.0, air: 2.5, th: -20, ratio: 3.0, tip: "Volume halus sebagai pemanis transisi." }
+      };
+
+      var DEFAULT_TRACKS = ["lead_vocal", "guitar_nylon", "bass", "kick_cajon", "snare_perc", "piano_keys", "backing_vocal", "pad_strings", "lead_melody", "fx_ambience"];
       var sessionMode = "multitrack";
       var activeTrackCount = 10;
       var selectedTrackIndex = 0;
-      var trackAssignments = DEFAULT_TRACK_ASSIGNMENTS.slice();
+      var trackAssignments = DEFAULT_TRACKS.slice();
       var activeGenre = "acoustic_cover";
       var loadedFileName = "Sinyal Standar";
 
-      var audioMetrics = {
-        peakDb: -6.4,
-        rmsDb: -18.2,
-        noiseDb: -54.0,
-        lowEnergy: 0.34,
-        midEnergy: 0.44,
-        highEnergy: 0.22
-      };
+      var audioMetrics = { peakDb: -6.4, rmsDb: -18.2, noiseDb: -54.0, lowEnergy: 0.34, midEnergy: 0.44, highEnergy: 0.22 };
 
-      function esc(str) {
-        return String(str).replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">");
-      }
-
+      function esc(str) { return String(str).replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">"); }
       function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+      function fmtDb(v) { var n = Number(v); return (n > 0 ? "+" : "") + n.toFixed(1) + " dB"; }
+      function dbToGain(db) { return Math.pow(10, db / 20); }
 
       function showToast(msg) {
         var t = document.getElementById("toast");
@@ -1448,7 +641,7 @@
         setTimeout(function () { t.classList.remove("show"); }, 2500);
       }
 
-      /* ==================== LOGIN & HISTORY ==================== */
+      /* ==================== LOGIN ==================== */
       function handleLogin() {
         var nameVal = document.getElementById("loginUserInput").value.trim() || "Regi mardianto";
         var pinVal = document.getElementById("loginPinInput").value.trim();
@@ -1456,7 +649,7 @@
 
         if (pinVal !== VALID_PIN) {
           errBox.style.display = "block";
-          errBox.textContent = "PIN SALAH! Gunakan PIN sementara: 1111";
+          errBox.textContent = "PIN tidak sesuai. Masukkan PIN 4 digit.";
           return;
         }
 
@@ -1468,11 +661,10 @@
         hist.unshift({
           time: new Date().toLocaleString("id-ID"),
           user: nameVal,
-          device: (navigator.userAgent || "").indexOf("Android") !== -1 ? "Android APK / Mobile" : "Desktop / Web Studio",
+          device: (navigator.userAgent || "").indexOf("Android") !== -1 ? "Android / Mobile" : "Desktop / Web",
           status: "BERHASIL"
         });
         setStore(KEY_LOGIN_HIST, JSON.stringify(hist.slice(0, 50)));
-
         openApp(nameVal);
         showToast("Selamat datang, " + nameVal);
       }
@@ -1503,25 +695,18 @@
         try { hist = JSON.parse(getStore(KEY_LOGIN_HIST) || "[]"); } catch (e) { hist = []; }
         document.getElementById("loginHistCount").textContent = hist.length;
         var tbody = document.getElementById("loginHistoryBody");
-
         if (!hist.length) {
-          tbody.innerHTML = "<tr><td colspan='4' style='color:var(--ink-muted);'>Belum ada riwayat login.</td></tr>";
+          tbody.innerHTML = "<tr><td colspan='4'>Belum ada riwayat login.</td></tr>";
           return;
         }
-
         var rows = "";
         for (var i = 0; i < hist.length; i++) {
-          rows += "<tr>" +
-            "<td class='mono' style='font-size:0.78rem;'>" + hist[i].time + "</td>" +
-            "<td><strong>" + esc(hist[i].user) + "</strong></td>" +
-            "<td>" + hist[i].device + "</td>" +
-            "<td><span class='fx-badge' style='background:#1B6B3A;'>" + hist[i].status + "</span></td>" +
-          "</tr>";
+          rows += "<tr><td class='mono'>" + hist[i].time + "</td><td><strong>" + esc(hist[i].user) + "</strong></td><td>" + hist[i].device + "</td><td><span class='fx-badge' style='background:#1B6B3A;'>" + hist[i].status + "</span></td></tr>";
         }
         tbody.innerHTML = rows;
       }
 
-      /* ==================== 2 DROPDOWN MULTITRACK & RACK ==================== */
+      /* ==================== RACK & ADJUST SLIDERS ==================== */
       function populateInstrumentDropdown() {
         var sel = document.getElementById("trackInstrumentSelect");
         var keys = Object.keys(INSTRUMENT_CATALOG);
@@ -1535,28 +720,32 @@
       }
 
       function syncInstrumentDropdownValue() {
-        var trackNum = selectedTrackIndex + 1;
-        document.getElementById("instDropdownLabel").textContent = "2. Instrumen pada Track " + trackNum + ":";
-        var assignedCode = trackAssignments[selectedTrackIndex] || "lead_vocal";
-        document.getElementById("trackInstrumentSelect").value = assignedCode;
+        document.getElementById("instDropdownLabel").textContent = "2. Instrumen Track " + (selectedTrackIndex + 1) + ":";
+        document.getElementById("trackInstrumentSelect").value = trackAssignments[selectedTrackIndex] || "lead_vocal";
+      }
+
+      function applyInstrumentProfileToParams(code) {
+        var tr = INSTRUMENT_CATALOG[code] || INSTRUMENT_CATALOG.lead_vocal;
+        correctionParams.hpfFreq = tr.hpf;
+        correctionParams.mudCutDb = tr.mud;
+        correctionParams.presenceDb = tr.pres;
+        correctionParams.airDb = tr.air;
+        correctionParams.compThreshDb = tr.th;
+        correctionParams.compRatio = tr.ratio;
+        updateLiveAudioNodes();
       }
 
       function renderTrackPills() {
         var panel = document.getElementById("multitrackPanel");
-        if (sessionMode === "single") {
-          panel.style.display = "none";
-          return;
-        }
+        if (sessionMode === "single") { panel.style.display = "none"; return; }
         panel.style.display = "block";
         syncInstrumentDropdownValue();
 
         var grid = document.getElementById("trackPillsGrid");
         var html = "";
         for (var i = 0; i < activeTrackCount; i++) {
-          var code = trackAssignments[i] || "lead_vocal";
-          var prof = INSTRUMENT_CATALOG[code] || INSTRUMENT_CATALOG.lead_vocal;
-          var cls = i === selectedTrackIndex ? "active" : "";
-          html += "<button type='button' class='t-pill " + cls + "' data-tidx='" + i + "' title='Track " + (i + 1) + ": " + prof.label + "'>T" + (i + 1) + ": " + prof.short + "</button>";
+          var prof = INSTRUMENT_CATALOG[trackAssignments[i]] || INSTRUMENT_CATALOG.lead_vocal;
+          html += "<button type='button' class='t-pill " + (i === selectedTrackIndex ? "active" : "") + "' data-tidx='" + i + "'>T" + (i + 1) + ": " + prof.short + "</button>";
         }
         grid.innerHTML = html;
 
@@ -1564,6 +753,7 @@
         for (var j = 0; j < btns.length; j++) {
           btns[j].addEventListener("click", function () {
             selectedTrackIndex = Number(this.getAttribute("data-tidx"));
+            applyInstrumentProfileToParams(trackAssignments[selectedTrackIndex] || "lead_vocal");
             renderTrackPills();
             renderEffectsRack();
           });
@@ -1572,173 +762,134 @@
 
       function renderEffectsRack() {
         var container = document.getElementById("rackContainer");
-        var noiseReduceDb = audioMetrics.noiseDb > -48 ? "14 dB" : "6 dB";
-        var inputGainBoost = audioMetrics.peakDb < -14 ? "+6.5 dB" : (audioMetrics.peakDb > -2 ? "-3.0 dB" : "+1.5 dB");
+        var tr = INSTRUMENT_CATALOG[trackAssignments[selectedTrackIndex]] || INSTRUMENT_CATALOG.lead_vocal;
+        var genreTarget = activeGenre === "voiceover" ? "-16.0 LUFS" : (activeGenre === "full_band" ? "-11.5 LUFS" : (activeGenre === "karaoke_live" ? "-13.5 LUFS" : "-14.0 LUFS"));
 
-        var genreTargetLufs = "-14.0 LUFS";
-        if (activeGenre === "voiceover") genreTargetLufs = "-16.0 LUFS";
-        else if (activeGenre === "full_band") genreTargetLufs = "-11.5 LUFS";
-        else if (activeGenre === "karaoke_live") genreTargetLufs = "-13.5 LUFS";
-
-        var slots = [];
-
-        if (sessionMode === "single") {
-          slots = [
-            {
-              slot: "PRE-GAIN & NOISE",
-              name: "1. Adaptive Noise Reduction & Clip Gain",
-              params: [
-                ["Clip Gain", inputGainBoost],
-                ["Reduce Noise By", noiseReduceDb],
-                ["Noisiness", "35%"],
-                ["Fine Tune Noise Floor", "-2 dB"]
-              ],
-              tip: "Membersihkan desis gabungan dari mixer Aibedo KP4 sebelum masuk ke proses kompresi."
-            },
-            {
-              slot: "SLOT 1 • EQ",
-              name: "2. Parametric Equalizer (Pemisah Vokal & Instrumen)",
-              params: [
-                ["HPF", "75 Hz (18dB/oct)"],
-                ["Low-Mid Cut", "-3.5 dB @ 250 Hz (Q 2.0)"],
-                ["Vocal Presence", "+2.5 dB @ 3.2 kHz (Q 1.6)"],
-                ["Air Shelf", "+2.0 dB @ 9.5 kHz"]
-              ],
-              tip: "Karena vokal dan gitar menyatu di 1 trek, cut 250 Hz mengurangi suara mendem sementara boost 3.2 kHz mengangkat artikulasi vokal."
-            },
-            {
-              slot: "SLOT 2 • DYNAMICS",
-              name: "3. Multiband Compressor (4-Band Glue)",
-              params: [
-                ["Low (0-180Hz)", "Ratio 3.0:1 | Thresh -18 dB"],
-                ["Low-Mid (180-1.2kHz)", "Ratio 2.8:1 | Thresh -16 dB"],
-                ["High-Mid (1.2k-6kHz)", "Ratio 3.2:1 | Thresh -17 dB"],
-                ["Output Gain", "+2.5 dB"]
-              ],
-              tip: "Menjaga dinamika petikan gitar dan teriakan vokal tetap menyatu rata tanpa saling menenggelamkan."
-            },
-            {
-              slot: "SLOT 3 • DE-ESSER",
-              name: "4. DeEsser (Menjinakkan Desis Huruf S)",
-              params: [
-                ["Center Freq", "6200 Hz"],
-                ["Bandwidth", "1800 Hz"],
-                ["Threshold", "-21 dB"],
-                ["Mode", "Broadband"]
-              ],
-              tip: "Mencegah frekuensi tajam dari vokal maupun gesekan senar gitar."
-            },
-            {
-              slot: "SLOT 4 • SPACE",
-              name: "5. Studio Reverb (Glue Ambience)",
-              params: [
-                ["Room Size", "38%"],
-                ["Decay", "1.15 s"],
-                ["Damping", "65%"],
-                ["Wet / Dry", "Wet 10% | Dry 90%"]
-              ],
-              tip: "Gunakan Wet rendah (10%) karena vokal dan instrumen berada di satu bus yang sama."
-            },
-            {
-              slot: "MASTER • LIMITER",
-              name: "6. Hard Limiter & Match Loudness",
-              params: [
-                ["Max Amplitude", "-1.0 dB"],
-                ["Input Boost", "+3.0 dB"],
-                ["Release", "60 ms"],
-                ["Target Loudness", genreTargetLufs]
-              ],
-              tip: "Memastikan hasil akhir siap upload ke TikTok, Reels, atau YouTube tanpa clipping."
-            }
-          ];
-        } else {
-          var trackNum = selectedTrackIndex + 1;
-          var assignedCode = trackAssignments[selectedTrackIndex] || "lead_vocal";
-          var tr = INSTRUMENT_CATALOG[assignedCode] || INSTRUMENT_CATALOG.lead_vocal;
-
-          slots = [
-            {
-              slot: "TRACK " + trackNum + " • MIXER",
-              name: "Track " + trackNum + " — " + tr.label + " (Panning & Fader)",
-              params: [
-                ["Track Pan", tr.pan],
-                ["Target Volume Fader", tr.targetFader],
-                ["Clip Gain", inputGainBoost],
-                ["Noise Reduction", noiseReduceDb]
-              ],
-              tip: tr.tip
-            },
-            {
-              slot: "SLOT 1 • EQ",
-              name: "Parametric Equalizer (" + tr.short + ")",
-              params: [
-                ["High-Pass Filter", tr.hpf],
-                ["Mud / Boxy Cut", tr.mudCut],
-                ["Clarity / Presence", tr.airBoost]
-              ],
-              tip: "Memberi ruang frekuensi khusus untuk Track " + trackNum + " (" + tr.short + ") di antara " + activeTrackCount + " trek aktif."
-            },
-            {
-              slot: "SLOT 2 • COMP",
-              name: "Single-Band Compressor",
-              params: [
-                ["Threshold", tr.compThresh],
-                ["Ratio", tr.compRatio],
-                ["Attack", tr.attack],
-                ["Release", tr.release],
-                ["Output Gain", "+2.0 dB"]
-              ],
-              tip: "Mengunci konsistensi level Track " + trackNum + " di dalam sesi Multitrack."
-            },
-            {
-              slot: "SLOT 3 • DE-ESS / FX",
-              name: "DeEsser & Send Reverb",
-              params: [
-                ["DeEsser", tr.deEsser],
-                ["Reverb Send", tr.reverb]
-              ],
-              tip: "Gunakan Bus Send untuk Reverb agar semua instrumen terasa berada dalam satu ruangan akustik yang sama."
-            },
-            {
-              slot: "MASTER BUS (" + activeTrackCount + " TRACKS)",
-              name: "Master Track — Glue Compressor & Hard Limiter",
-              params: [
-                ["Master Bus Comp", "Ratio 2.0:1 | Thresh -14 dB | Attack 30ms"],
-                ["Master EQ", "+1.0 dB @ 10 kHz (Air)"],
-                ["Hard Limiter Max", "-1.0 dB"],
-                ["Target Akhir", genreTargetLufs]
-              ],
-              tip: "Pasang efek ini pada trek Master paling bawah di tampilan Multitrack Adobe Audition."
-            }
-          ];
-        }
+        var slots = [
+          {
+            slot: "GAIN",
+            name: sessionMode === "single" ? "1. Clip Gain (1 Track)" : ("1. Track " + (selectedTrackIndex + 1) + " — " + tr.label),
+            params: [
+              sessionMode === "single" ? ["Bus", "Stereo"] : ["Pan", tr.pan],
+              sessionMode === "single" ? ["Noise", audioMetrics.noiseDb + " dB"] : ["Fader", tr.fader],
+              ["Clip Gain", fmtDb(correctionParams.inputGainDb)]
+            ],
+            sliders: [
+              { key: "inputGainDb", label: "Adjust Gain", min: -12, max: 15, step: 0.5, val: correctionParams.inputGainDb, unit: " dB" }
+            ],
+            tip: sessionMode === "single" ? "Sesuaikan level sinyal sebelum EQ & Compressor." : tr.tip
+          },
+          {
+            slot: "EQ",
+            name: "2. Parametric EQ (Adjust Frekuensi)",
+            params: [
+              ["HPF", correctionParams.hpfFreq + " Hz"],
+              ["260Hz", fmtDb(correctionParams.mudCutDb)],
+              ["3.2kHz", fmtDb(correctionParams.presenceDb)],
+              ["9kHz Air", fmtDb(correctionParams.airDb)]
+            ],
+            sliders: [
+              { key: "hpfFreq", label: "Adjust HPF", min: 20, max: 220, step: 5, val: correctionParams.hpfFreq, unit: " Hz" },
+              { key: "mudCutDb", label: "Adjust 260Hz", min: -10, max: 4, step: 0.5, val: correctionParams.mudCutDb, unit: " dB" },
+              { key: "presenceDb", label: "Adjust 3.2kHz", min: -6, max: 8, step: 0.5, val: correctionParams.presenceDb, unit: " dB" },
+              { key: "airDb", label: "Adjust 9kHz", min: -6, max: 8, step: 0.5, val: correctionParams.airDb, unit: " dB" }
+            ],
+            tip: "Geser slider untuk mengatur HPF, potong 260Hz mendem, atau angkat clarity/air."
+          },
+          {
+            slot: "COMP",
+            name: "3. Compressor (Adjust Dinamika)",
+            params: [
+              ["Thresh", correctionParams.compThreshDb + " dB"],
+              ["Ratio", correctionParams.compRatio.toFixed(1) + ":1"]
+            ],
+            sliders: [
+              { key: "compThreshDb", label: "Adjust Thresh", min: -36, max: -2, step: 1, val: correctionParams.compThreshDb, unit: " dB" },
+              { key: "compRatio", label: "Adjust Ratio", min: 1.2, max: 10, step: 0.2, val: correctionParams.compRatio, unit: ":1" }
+            ],
+            tip: "Menstabilkan dinamika suara antara bagian pelan dan keras."
+          },
+          {
+            slot: "LIMITER",
+            name: "4. Master Output & Limiter (-1.0 dB)",
+            params: [
+              ["Output", fmtDb(correctionParams.outputBoostDb)],
+              ["Ceiling", "-1.0 dBFS"],
+              ["Target", genreTarget]
+            ],
+            sliders: [
+              { key: "outputBoostDb", label: "Adjust Output", min: -6, max: 12, step: 0.5, val: correctionParams.outputBoostDb, unit: " dB" }
+            ],
+            tip: "Mengatur level akhir sebelum diunduh ke format WAV atau MP3."
+          }
+        ];
 
         var html = "";
         for (var i = 0; i < slots.length; i++) {
           var s = slots[i];
           var pHtml = "";
           for (var j = 0; j < s.params.length; j++) {
-            pHtml += "<span class='p-chip'>" + s.params[j][0] + ": <b>" + s.params[j][1] + "</b></span>";
+            pHtml += "<span class='p-chip' data-chip='" + s.params[j][0] + "'>" + s.params[j][0] + ": <b>" + s.params[j][1] + "</b></span>";
           }
+          var slHtml = "<div class='adjust-box'>";
+          for (var k = 0; k < s.sliders.length; k++) {
+            var sl = s.sliders[k];
+            var dVal = sl.unit === " Hz" ? (sl.val + " Hz") : (sl.unit === ":1" ? (Number(sl.val).toFixed(1) + ":1") : fmtDb(sl.val));
+            slHtml += "<div class='adj-row'>" +
+              "<label>" + sl.label + "</label>" +
+              "<input type='range' class='adj-slider' data-param='" + sl.key + "' data-unit='" + sl.unit + "' min='" + sl.min + "' max='" + sl.max + "' step='" + sl.step + "' value='" + sl.val + "' />" +
+              "<span class='adj-val' id='val_" + sl.key + "'>" + dVal + "</span>" +
+            "</div>";
+          }
+          slHtml += "</div>";
+
           html += "<div class='fx-card'>" +
             "<div class='fx-head'><strong>" + s.name + "</strong><span class='fx-badge'>" + s.slot + "</span></div>" +
             "<div class='param-grid'>" + pHtml + "</div>" +
+            slHtml +
             "<div class='fx-tip'>" + s.tip + "</div>" +
           "</div>";
         }
         container.innerHTML = html;
+
+        var sliders = container.querySelectorAll(".adj-slider");
+        for (var m = 0; m < sliders.length; m++) {
+          sliders[m].addEventListener("input", function () {
+            var key = this.getAttribute("data-param");
+            var unit = this.getAttribute("data-unit");
+            var val = Number(this.value);
+            correctionParams[key] = val;
+            var disp = unit === " Hz" ? (val + " Hz") : (unit === ":1" ? (val.toFixed(1) + ":1") : fmtDb(val));
+            var badge = document.getElementById("val_" + key);
+            if (badge) badge.textContent = disp;
+            updateChips();
+            updateLiveAudioNodes();
+          });
+        }
       }
 
-      /* ==================== FILE AUDIO ANALYZER & A/B PREVIEW ==================== */
-      var audioCtx = null;
-      var decodedBuffer = null;
-      var sourceNode = null;
-      var eqLowNode = null;
-      var eqMidNode = null;
-      var eqHighNode = null;
-      var compNode = null;
-      var isPlaying = false;
-      var fxEnabled = false;
+      function updateChips() {
+        var map = {
+          "Clip Gain": fmtDb(correctionParams.inputGainDb),
+          "HPF": correctionParams.hpfFreq + " Hz",
+          "260Hz": fmtDb(correctionParams.mudCutDb),
+          "3.2kHz": fmtDb(correctionParams.presenceDb),
+          "9kHz Air": fmtDb(correctionParams.airDb),
+          "Thresh": correctionParams.compThreshDb + " dB",
+          "Ratio": correctionParams.compRatio.toFixed(1) + ":1",
+          "Output": fmtDb(correctionParams.outputBoostDb)
+        };
+        var chips = document.querySelectorAll("#rackContainer .p-chip");
+        for (var i = 0; i < chips.length; i++) {
+          var k = chips[i].getAttribute("data-chip");
+          if (map[k] !== undefined) chips[i].innerHTML = k + ": <b>" + map[k] + "</b>";
+        }
+      }
+
+      /* ==================== AUDIO ENGINE & DOWNLOAD WAV / MP3 ==================== */
+      var audioCtx = null, decodedBuffer = null, sourceNode = null;
+      var inGainNode = null, eqHpfNode = null, eqMudNode = null, eqPresNode = null, eqAirNode = null, compNode = null, outGainNode = null;
+      var isPlaying = false, fxEnabled = true;
 
       function ensureAudioCtx() {
         if (!audioCtx) {
@@ -1749,96 +900,24 @@
       }
 
       function analyzeAudioBuffer(buffer) {
-        var chData = buffer.getChannelData(0);
-        var len = chData.length;
-        var peak = 0;
-        var sumSq = 0;
-        var minBlockRms = 1.0;
-        var blockSize = Math.max(1024, Math.floor(buffer.sampleRate * 0.1));
-
-        for (var i = 0; i < len; i += blockSize) {
-          var blockSq = 0;
-          var end = Math.min(len, i + blockSize);
-          var count = end - i;
-          for (var j = i; j < end; j++) {
-            var s = Math.abs(chData[j]);
-            if (s > peak) peak = s;
-            sumSq += s * s;
-            blockSq += s * s;
-          }
-          var bRms = Math.sqrt(blockSq / count);
-          if (bRms > 0.00001 && bRms < minBlockRms) minBlockRms = bRms;
+        var ch = buffer.getChannelData(0), peak = 0, sumSq = 0;
+        for (var i = 0; i < ch.length; i++) {
+          var v = Math.abs(ch[i]);
+          if (v > peak) peak = v;
+          sumSq += v * v;
         }
-
-        var rms = Math.sqrt(sumSq / len);
-        var peakDb = peak > 0 ? (20 * Math.log10(peak)) : -60;
-        var rmsDb = rms > 0 ? (20 * Math.log10(rms)) : -60;
-        var noiseDb = minBlockRms < 1.0 ? (20 * Math.log10(minBlockRms)) : -65;
-
-        var diffSum = 0;
-        var step = Math.max(1, Math.floor(len / 50000));
-        var sampled = 0;
-        for (var k = step; k < len; k += step) {
-          diffSum += Math.abs(chData[k] - chData[k - step]);
-          sampled++;
-        }
-        var brightnessRatio = sampled > 0 ? (diffSum / sampled) / Math.max(0.001, rms) : 0.4;
-
-        audioMetrics.peakDb = Number(peakDb.toFixed(1));
-        audioMetrics.rmsDb = Number(rmsDb.toFixed(1));
-        audioMetrics.noiseDb = Number(clamp(noiseDb, -72, -24).toFixed(1));
-        audioMetrics.highEnergy = clamp(Number((brightnessRatio * 0.45).toFixed(2)), 0.12, 0.55);
-        audioMetrics.lowEnergy = clamp(Number((0.55 - audioMetrics.highEnergy * 0.6).toFixed(2)), 0.18, 0.52);
-        audioMetrics.midEnergy = Number((1 - audioMetrics.highEnergy - audioMetrics.lowEnergy).toFixed(2));
-
+        var rms = Math.sqrt(sumSq / ch.length);
+        audioMetrics.peakDb = Number((peak > 0 ? 20 * Math.log10(peak) : -60).toFixed(1));
+        audioMetrics.rmsDb = Number((rms > 0 ? 20 * Math.log10(rms) : -60).toFixed(1));
+        resetCorrectionParamsToDefault();
         updateMetricsUI();
-        drawWaveform(chData);
+        drawWaveform(ch);
       }
 
       function updateMetricsUI() {
         document.getElementById("mPeak").textContent = audioMetrics.peakDb + " dBFS";
-        var peakNote = document.getElementById("mPeakNote");
-        if (audioMetrics.peakDb > -1.5) {
-          peakNote.textContent = "Hampir Clipping!";
-          peakNote.className = "warn";
-        } else if (audioMetrics.peakDb < -18) {
-          peakNote.textContent = "Sinyal Pelan";
-          peakNote.className = "warn";
-        } else {
-          peakNote.textContent = "Headroom Ideal";
-          peakNote.className = "";
-        }
-
         document.getElementById("mRms").textContent = audioMetrics.rmsDb + " dB";
-        var rmsNote = document.getElementById("mRmsNote");
-        rmsNote.textContent = audioMetrics.rmsDb < -22 ? "Perlu Gain / Comp" : "Dinamika Baik";
-        rmsNote.className = audioMetrics.rmsDb < -22 ? "warn" : "";
-
         document.getElementById("mNoise").textContent = audioMetrics.noiseDb + " dB";
-        var noiseNote = document.getElementById("mNoiseNote");
-        if (audioMetrics.noiseDb > -45) {
-          noiseNote.textContent = "Desis Mixer Tinggi";
-          noiseNote.className = "warn";
-        } else {
-          noiseNote.textContent = "Noise Floor Bersih";
-          noiseNote.className = "";
-        }
-
-        var toneEl = document.getElementById("mTone");
-        var toneNote = document.getElementById("mToneNote");
-        if (audioMetrics.lowEnergy > 0.38) {
-          toneEl.textContent = "Bass Heavy";
-          toneNote.textContent = "Cut 220-280 Hz";
-          toneNote.className = "warn";
-        } else if (audioMetrics.highEnergy > 0.36) {
-          toneEl.textContent = "Bright / Sharp";
-          toneNote.textContent = "Aktifkan DeEsser";
-          toneNote.className = "warn";
-        } else {
-          toneEl.textContent = "Balanced Mid";
-          toneNote.textContent = "Siap Mastering";
-          toneNote.className = "";
-        }
       }
 
       function drawWaveform(samples) {
@@ -1846,90 +925,68 @@
         var ctx = canvas.getContext("2d");
         var w = canvas.width, h = canvas.height;
         ctx.clearRect(0, 0, w, h);
-
-        ctx.strokeStyle = "rgba(255,255,255,0.08)";
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(0, h / 2);
-        ctx.lineTo(w, h / 2);
-        ctx.stroke();
-
-        var bars = 120;
-        var step = Math.max(1, Math.floor(samples.length / bars));
-        var barW = (w / bars) - 2;
-
+        var bars = 120, step = Math.max(1, Math.floor(samples.length / bars)), barW = (w / bars) - 2;
+        var gainLin = fxEnabled ? dbToGain(correctionParams.inputGainDb + correctionParams.outputBoostDb) : 1.0;
         for (var i = 0; i < bars; i++) {
-          var maxVal = 0;
-          var start = i * step;
+          var maxV = 0, start = i * step;
           for (var j = 0; j < step && (start + j) < samples.length; j++) {
-            var v = Math.abs(samples[start + j]);
-            if (v > maxVal) maxVal = v;
+            var a = Math.abs(samples[start + j]);
+            if (a > maxV) maxV = a;
           }
-          var boost = fxEnabled ? 1.22 : 1.0;
-          var barH = clamp(maxVal * boost * (h * 0.85), 4, h - 14);
-          var x = i * (w / bars) + 1;
-          var y = (h - barH) / 2;
-
+          var bh = clamp(maxV * gainLin * (h * 0.85), 4, h - 10);
           ctx.fillStyle = fxEnabled ? "#E31E14" : "#C4AE8D";
-          ctx.fillRect(x, y, Math.max(2, barW), barH);
+          ctx.fillRect(i * (w / bars) + 1, (h - bh) / 2, Math.max(2, barW), bh);
         }
       }
 
       function initDummyWaveform() {
-        var fake = new Float32Array(4000);
-        for (var i = 0; i < fake.length; i++) {
-          var env = Math.sin((i / fake.length) * Math.PI * 6) * 0.5 + 0.5;
-          fake[i] = (Math.sin(i * 0.18) * 0.4 + Math.sin(i * 0.05) * 0.3) * env;
-        }
+        var fake = new Float32Array(3600);
+        for (var i = 0; i < fake.length; i++) fake[i] = Math.sin(i * 0.14) * 0.45 * (Math.sin((i / fake.length) * Math.PI * 5) * 0.5 + 0.5);
         drawWaveform(fake);
       }
 
+      function buildChain(ctx, src, dest) {
+        var gIn = ctx.createGain();
+        var hpf = ctx.createBiquadFilter(); hpf.type = "highpass";
+        var mud = ctx.createBiquadFilter(); mud.type = "peaking"; mud.frequency.value = 260; mud.Q.value = 2.0;
+        var pres = ctx.createBiquadFilter(); pres.type = "peaking"; pres.frequency.value = 3200; pres.Q.value = 1.6;
+        var air = ctx.createBiquadFilter(); air.type = "highshelf"; air.frequency.value = 9000;
+        var comp = ctx.createDynamicsCompressor(); comp.attack.value = 0.012; comp.release.value = 0.095;
+        var gOut = ctx.createGain();
+        var lim = ctx.createDynamicsCompressor(); lim.threshold.value = -1.0; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.05;
+
+        applyParams(gIn, hpf, mud, pres, air, comp, gOut, true);
+        src.connect(gIn); gIn.connect(hpf); hpf.connect(mud); mud.connect(pres); pres.connect(air); air.connect(comp); comp.connect(gOut); gOut.connect(lim); lim.connect(dest);
+        return { gIn: gIn, hpf: hpf, mud: mud, pres: pres, air: air, comp: comp, gOut: gOut };
+      }
+
+      function applyParams(gIn, hpf, mud, pres, air, comp, gOut, forceOn) {
+        var on = forceOn || fxEnabled;
+        gIn.gain.value = on ? dbToGain(correctionParams.inputGainDb) : 1.0;
+        hpf.frequency.value = on ? correctionParams.hpfFreq : 20;
+        mud.gain.value = on ? correctionParams.mudCutDb : 0;
+        pres.gain.value = on ? correctionParams.presenceDb : 0;
+        air.gain.value = on ? correctionParams.airDb : 0;
+        comp.threshold.value = on ? correctionParams.compThreshDb : 0;
+        comp.ratio.value = on ? correctionParams.compRatio : 1;
+        gOut.gain.value = on ? dbToGain(correctionParams.outputBoostDb) : 1.0;
+      }
+
       function togglePlayback() {
-        if (!decodedBuffer) {
-          showToast("Upload file audio (.WAV/.MP3) dulu untuk memutar preview");
-          return;
-        }
+        if (!decodedBuffer) { showToast("Upload file audio dulu untuk memutar"); return; }
         ensureAudioCtx();
         if (isPlaying) {
-          if (sourceNode) {
-            try { sourceNode.stop(); } catch (e) {}
-          }
+          if (sourceNode) { try { sourceNode.stop(); } catch (e) {} }
           isPlaying = false;
           document.getElementById("btnPlayPause").textContent = "PLAY SAMPLE";
           return;
         }
-
         sourceNode = audioCtx.createBufferSource();
         sourceNode.buffer = decodedBuffer;
         sourceNode.loop = true;
-
-        eqLowNode = audioCtx.createBiquadFilter();
-        eqLowNode.type = "highpass";
-        eqLowNode.frequency.value = fxEnabled ? 90 : 20;
-
-        eqMidNode = audioCtx.createBiquadFilter();
-        eqMidNode.type = "peaking";
-        eqMidNode.frequency.value = 260;
-        eqMidNode.Q.value = 2.0;
-        eqMidNode.gain.value = fxEnabled ? -4.0 : 0;
-
-        eqHighNode = audioCtx.createBiquadFilter();
-        eqHighNode.type = "highshelf";
-        eqHighNode.frequency.value = 7500;
-        eqHighNode.gain.value = fxEnabled ? 3.0 : 0;
-
-        compNode = audioCtx.createDynamicsCompressor();
-        compNode.threshold.value = fxEnabled ? -20 : 0;
-        compNode.ratio.value = fxEnabled ? 3.5 : 1;
-        compNode.attack.value = 0.012;
-        compNode.release.value = 0.1;
-
-        sourceNode.connect(eqLowNode);
-        eqLowNode.connect(eqMidNode);
-        eqMidNode.connect(eqHighNode);
-        eqHighNode.connect(compNode);
-        compNode.connect(audioCtx.destination);
-
+        var c = buildChain(audioCtx, sourceNode, audioCtx.destination);
+        inGainNode = c.gIn; eqHpfNode = c.hpf; eqMudNode = c.mud; eqPresNode = c.pres; eqAirNode = c.air; compNode = c.comp; outGainNode = c.gOut;
+        applyParams(inGainNode, eqHpfNode, eqMudNode, eqPresNode, eqAirNode, compNode, outGainNode, false);
         sourceNode.start(0);
         isPlaying = true;
         document.getElementById("btnPlayPause").textContent = "STOP SAMPLE";
@@ -1939,623 +996,310 @@
         var badge = document.getElementById("audioModeBadge");
         var btn = document.getElementById("btnToggleFX");
         if (fxEnabled) {
-          badge.textContent = "KOREKSI AKTIF (PREVIEW)";
-          badge.style.color = "#1B6B3A";
-          btn.classList.add("active");
-          btn.textContent = "MATIKAN KOREKSI (BYPASS)";
+          badge.textContent = "KOREKSI AKTIF"; badge.style.color = "#1B6B3A";
+          btn.classList.add("active"); btn.textContent = "BYPASS KOREKSI";
         } else {
-          badge.textContent = "BYPASS (MENTAH)";
-          badge.style.color = "#E31E14";
-          btn.classList.remove("active");
-          btn.textContent = "AKTIFKAN KOREKSI (A/B)";
+          badge.textContent = "BYPASS (MENTAH)"; badge.style.color = "#E31E14";
+          btn.classList.remove("active"); btn.textContent = "AKTIFKAN KOREKSI";
         }
-
-        if (eqLowNode && eqMidNode && eqHighNode && compNode) {
-          eqLowNode.frequency.value = fxEnabled ? 90 : 20;
-          eqMidNode.gain.value = fxEnabled ? -4.0 : 0;
-          eqHighNode.gain.value = fxEnabled ? 3.0 : 0;
-          compNode.threshold.value = fxEnabled ? -20 : 0;
-          compNode.ratio.value = fxEnabled ? 3.5 : 1;
-        }
-        if (decodedBuffer) drawWaveform(decodedBuffer.getChannelData(0));
-        else initDummyWaveform();
+        if (inGainNode) applyParams(inGainNode, eqHpfNode, eqMudNode, eqPresNode, eqAirNode, compNode, outGainNode, false);
+        if (decodedBuffer) drawWaveform(decodedBuffer.getChannelData(0)); else initDummyWaveform();
       }
 
-      /* ==================== REAL-TIME EXTERNAL MIXER MONITOR (PRE-RECORD) ==================== */
-      var liveCheckMode = "single";
-      var liveSingleSource = "vocal";
-      var liveStream = null;
-      var liveAnalyser = null;
-      var liveMonitorGain = null;
-      var liveAnimId = null;
-      var liveMaxHoldDb = -60.0;
+      function renderOffline(cb) {
+        if (!decodedBuffer) { showToast("Upload file audio mentah dulu!"); return; }
+        var OffCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+        var off = new OffCtx(decodedBuffer.numberOfChannels, decodedBuffer.length, decodedBuffer.sampleRate);
+        var src = off.createBufferSource();
+        src.buffer = decodedBuffer;
+        buildChain(off, src, off.destination);
+        src.start(0);
+        off.startRendering().then(cb).catch(function () { showToast("Gagal merender audio"); });
+      }
 
-      var MIXER_KNOB_PRESETS = {
-        vocal: {
-          title: "1 SUMBER: VOKAL UTAMA",
-          desc: "Kalibrasi Channel Mic (Channel 1 / Jumpered Ch 2 pada Aibedo KP4) secara solo sebelum gitar dibunyikan:",
-          knobs: [
-            ["GAIN (TRIM)", "Jam 10:30 – 11:30", "Pastikan lampu PEAK merah pada mixer tidak berkedip saat nada tinggi."],
-            ["HIGH (10 kHz)", "Jam 01:00 (+2 dB)", "Memberi kejernihan artikulasi huruf dan napas vokal."],
-            ["MID (2.5 kHz)", "Jam 12:30 (+1 dB)", "Membuat karakter suara vokal lebih maju di depan."],
-            ["LOW (100 Hz)", "Jam 10:30 (-3 dB)", "Mengurangi dentuman udara / proximity effect mikrofon."],
-            ["FX / ECHO", "Jam 09:30 – 10:00", "Jangan terlalu basah saat rekaman; sisanya tambah di Audition."],
-            ["PAN & LEVEL", "Pan: L (atau Center) | Level: 0 dB", "Putar mentok Kiri (L) jika merekam terpisah 2 track di Audition."]
-          ]
-        },
-        guitar_nylon: {
-          title: "1 SUMBER: GITAR NILON / AKUSTIK",
-          desc: "Kalibrasi Channel Gitar (Channel 3/4 Stereo atau Line-In) secara solo sebelum vokal masuk:",
-          knobs: [
-            ["GAIN / LINE LEVEL", "Jam 11:00 – 12:00", "Sesuaikan dengan kekuatan preamp atau spul gitar nilon."],
-            ["HIGH (Treble)", "Jam 01:30 (+3 dB)", "Menonjolkan detail petikan jari pada senar nilon."],
-            ["MID", "Jam 11:00 (-2 dB)", "Mengurangi karakter suara kotak kayu yang terlalu tebal."],
-            ["LOW (Bass)", "Jam 10:00 (-4 dB)", "Mencegah suara boomy bodi gitar menabrak frekuensi rendah."],
-            ["FX / REVERB", "Jam 09:00 (Minimal)", "Rekam kering (Dry) agar reverb di Audition lebih rapi."],
-            ["PAN & LEVEL", "Pan: R (atau Center) | Level: -2 dB", "Putar mentok Kanan (R) jika merekam terpisah 2 track di Audition."]
-          ]
-        },
-        guitar_electric: {
-          title: "1 SUMBER: GITAR ELEKTRIK / MELODI",
-          desc: "Kalibrasi sinyal gitar elektrik / efek gitar sebelum masuk ke PC:",
-          knobs: [
-            ["GAIN (TRIM)", "Jam 10:00 – 11:00", "Sinyal dari pedal/efek biasanya sudah kuat, jaga agar tidak clip."],
-            ["HIGH", "Jam 12:30 (+1.5 dB)", "Menjaga gigitan (bite) senar tanpa terdengar menusuk."],
-            ["MID", "Jam 01:30 (+3 dB)", "Frekuensi utama gitar melodi agar menembus mix."],
-            ["LOW", "Jam 10:00 (-4 dB)", "Potong bass berlebih agar tidak bertabrakan dengan bass guitar."],
-            ["FX / DELAY", "Jam 10:00", "Sesuaikan tempo delay dari efek eksternal."],
-            ["PAN & LEVEL", "Pan: R 20% | Level: -3 dB", "Sisakan ruang tengah (Center) untuk vokal utama."]
-          ]
-        },
-        bass: {
-          title: "1 SUMBER: BASS GUITAR / SYNTH BASS",
-          desc: "Kalibrasi saluran Bass agar padat dan stabil di frekuensi bawah:",
-          knobs: [
-            ["GAIN (TRIM)", "Jam 11:00", "Jaga peak di kisaran -8 dBFS agar transien petikan bass aman."],
-            ["HIGH", "Jam 11:00 (-2 dB)", "Mengurangi bunyi gesekan jari pada senar."],
-            ["MID", "Jam 01:00 (+2 dB)", "Membantu nada bass tetap terdengar jelas di speaker HP kecil."],
-            ["LOW", "Jam 01:00 (+2 dB)", "Memperkuat fondasi low-end (60–100 Hz)."],
-            ["FX / ECHO", "Mati / Jam 07:00 (0%)", "Bass wajib kering tanpa reverb agar tidak keruh."],
-            ["PAN & LEVEL", "Pan: Center (12:00) | Level: -2 dB", "Selalu posisikan Bass di tengah."]
-          ]
-        },
-        keys: {
-          title: "1 SUMBER: KEYBOARD / PIANO / MIDI",
-          desc: "Kalibrasi Line-In stereo Keyboard atau output synth ke mixer:",
-          knobs: [
-            ["LINE GAIN", "Jam 10:30", "Output keyboard umumnya bertenaga besar (Line Level)."],
-            ["HIGH", "Jam 12:30 (+1 dB)", "Menjaga kilau nada tinggi piano."],
-            ["MID", "Jam 11:00 (-2 dB)", "Memberi celah frekuensi di tengah untuk suara penyanyi."],
-            ["LOW", "Jam 10:30 (-3 dB)", "Kurangi nada rendah tangan kiri jika sudah ada pemain bass."],
-            ["FX", "Jam 09:00", "Gunakan efek internal keyboard secukupnya."],
-            ["PAN & LEVEL", "Pan: L 30% / Stereo | Level: -4 dB", "Seimbangkan dengan posisi gitar."]
-          ]
-        },
-        percussion: {
-          title: "1 SUMBER: CAJON / DRUM / PERKUSI",
-          desc: "Kalibrasi mic atau trigger Cajon / perkusi akustik:",
-          knobs: [
-            ["GAIN (TRIM)", "Jam 10:00", "Pukulan perkusi memiliki puncak (transient) cepat; sisakan headroom -10 dB."],
-            ["HIGH", "Jam 01:30 (+3 dB)", "Menangkap suara snare/kawat cajon dan shaker."],
-            ["MID", "Jam 09:30 (-4 dB)", "Membuang frekuensi mendem/kardus di sekitar 350 Hz."],
-            ["LOW", "Jam 01:00 (+2 dB)", "Menambah hentakan bass drum / bagian tengah cajon."],
-            ["FX", "Jam 08:30", "Gunakan sedikit room ambience saja."],
-            ["PAN & LEVEL", "Pan: Center | Level: -2 dB", "Jaga pukulan bass tetap di tengah."]
-          ]
-        },
-        full_mix: {
-          title: "FULL INSTRUMEN + VOKAL (GABUNGAN)",
-          desc: "Kalibrasi keseimbangan menyeluruh saat Vokal dan semua Instrumen dibunyikan bersamaan sebelum rekam:",
-          knobs: [
-            ["GAIN VOKAL vs GITAR", "Vokal +2 dB di atas Gitar", "Pastikan lirik vokal tetap terdengar jelas saat gitar digenjreng penuh."],
-            ["HIGH (Master / Ch)", "Vokal Jam 01:00 | Gitar Jam 12:30", "Cegah penumpukan frekuensi tinggi yang membuat telinga cepat lelah."],
-            ["MID (Pemisah Ruang)", "Vokal Jam 01:00 | Gitar Jam 10:30", "Turunkan Mid instrumen sedikit agar vokal duduk nyaman di tengah."],
-            ["LOW (Anti-Mendem)", "Semua Ch: Jam 10:00 – 11:00", "Mencegah akumulasi bass berlebih saat semua instrumen masuk bersamaan."],
-            ["MAIN OUT FADER", "Posisi 0 dB (Unity)", "Atur volume tiap channel, biarkan Master Fader mixer di angka 0."],
-            ["TARGET PEAK PC", "-6.0 dBFS s/d -9.0 dBFS", "Jangan sampai menyentuh 0 dBFS saat bagian reff paling keras."]
-          ]
+      function toWavBlob(buf) {
+        var chs = buf.numberOfChannels, sr = buf.sampleRate, len = buf.length * chs, dataSize = len * 2;
+        var ab = new ArrayBuffer(44 + dataSize), dv = new DataView(ab);
+        function ws(o, s) { for (var i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); }
+        ws(0, "RIFF"); dv.setUint32(4, 36 + dataSize, true); ws(8, "WAVE"); ws(12, "fmt ");
+        dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, chs, true);
+        dv.setUint32(24, sr, true); dv.setUint32(28, sr * chs * 2, true); dv.setUint16(32, chs * 2, true); dv.setUint16(34, 16, true);
+        ws(36, "data"); dv.setUint32(40, dataSize, true);
+        var chData = []; for (var c = 0; c < chs; c++) chData.push(buf.getChannelData(c));
+        var off = 44;
+        for (var i = 0; i < buf.length; i++) {
+          for (var j = 0; j < chs; j++) {
+            var s = clamp(chData[j][i], -1, 1);
+            dv.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+            off += 2;
+          }
         }
+        return new Blob([ab], { type: "audio/wav" });
+      }
+
+      function toMp3Blob(buf) {
+        if (typeof window.lamejs === "undefined") return null;
+        var chs = Math.min(2, buf.numberOfChannels), enc = new window.lamejs.Mp3Encoder(chs, buf.sampleRate, 192);
+        function f2i(a) { var o = new Int16Array(a.length); for (var i = 0; i < a.length; i++) { var s = clamp(a[i], -1, 1); o[i] = s < 0 ? s * 0x8000 : s * 0x7FFF; } return o; }
+        var L = f2i(buf.getChannelData(0)), R = chs > 1 ? f2i(buf.getChannelData(1)) : L, mp3 = [], blk = 1152;
+        for (var i = 0; i < L.length; i += blk) {
+          var b = chs === 1 ? enc.encodeBuffer(L.subarray(i, i + blk)) : enc.encodeBuffer(L.subarray(i, i + blk), R.subarray(i, i + blk));
+          if (b.length > 0) mp3.push(b);
+        }
+        var end = enc.flush(); if (end.length > 0) mp3.push(end);
+        return new Blob(mp3, { type: "audio/mp3" });
+      }
+
+      function saveFile(blob, name) {
+        var u = URL.createObjectURL(blob), a = document.createElement("a");
+        a.href = u; a.download = name; document.body.appendChild(a); a.click();
+        setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(u); }, 400);
+      }
+
+      function baseName() { return (loadedFileName || "Audio_Mix").replace(/\.[^/.]+$/, "") + "_Koreksi"; }
+
+      /* ==================== LIVE MIXER ==================== */
+      var liveCheckMode = "single", liveSingleSource = "vocal", liveStream = null, liveAnalyser = null, liveMonitorGain = null, liveAnimId = null, liveMaxHoldDb = -60.0;
+
+      var KNOB_MAP = {
+        vocal: { title: "1 SUMBER: VOKAL", desc: "Kalibrasi channel mic sebelum merekam:", knobs: [["GAIN", "Jam 10:30–11:30", "Hindari klip merah"], ["HIGH", "Jam 01:00", "Clarity vokal"], ["MID", "Jam 12:30", "Isi vokal"], ["LOW", "Jam 10:30", "Kurangi dentuman"], ["FX", "Jam 09:30", "Secukupnya"], ["PAN", "L / Center", "Sesuai trek"]] },
+        guitar_nylon: { title: "1 SUMBER: GITAR NILON", desc: "Kalibrasi channel gitar nilon/akustik:", knobs: [["GAIN", "Jam 11:00–12:00", "Aman tanpa clip"], ["HIGH", "Jam 01:30", "Detail petikan"], ["MID", "Jam 11:00", "Kurangi bodi boxy"], ["LOW", "Jam 10:00", "Hindari boomy"], ["FX", "Jam 09:00", "Minimal"], ["PAN", "R / Center", "Sesuai trek"]] },
+        guitar_electric: { title: "1 SUMBER: GITAR ELEKTRIK", desc: "Kalibrasi input gitar elektrik:", knobs: [["GAIN", "Jam 10:00–11:00", "Jaga headroom"], ["HIGH", "Jam 12:30", "Seimbang"], ["MID", "Jam 01:30", "Fokus melodi"], ["LOW", "Jam 10:00", "Cut low"], ["FX", "Jam 10:00", "Secukupnya"], ["PAN", "R 20%", "Berikan ruang"]] },
+        bass: { title: "1 SUMBER: BASS", desc: "Kalibrasi saluran bass:", knobs: [["GAIN", "Jam 11:00", "Stabil"], ["HIGH", "Jam 11:00", "Kurangi gesekan"], ["MID", "Jam 01:00", "Jelas di HP"], ["LOW", "Jam 01:00", "Fondasi low"], ["FX", "Mati (0%)", "Tetap kering"], ["PAN", "Center", "Tengah"]] },
+        keys: { title: "1 SUMBER: KEYBOARD", desc: "Kalibrasi line-in keyboard/piano:", knobs: [["GAIN", "Jam 10:30", "Line level"], ["HIGH", "Jam 12:30", "Bersih"], ["MID", "Jam 11:00", "Beri ruang vokal"], ["LOW", "Jam 10:30", "Cegah menumpuk"], ["FX", "Jam 09:00", "Ringan"], ["PAN", "L 30%", "Stereo"]] },
+        percussion: { title: "1 SUMBER: PERKUSI", desc: "Kalibrasi cajon/perkusi:", knobs: [["GAIN", "Jam 10:00", "Headroom transient"], ["HIGH", "Jam 01:30", "Detail snare/shaker"], ["MID", "Jam 09:30", "Cut kardus"], ["LOW", "Jam 01:00", "Punch low"], ["FX", "Jam 08:30", "Tipis"], ["PAN", "Center", "Tengah"]] },
+        full_mix: { title: "FULL VOKAL + INSTRUMEN", desc: "Cek keseimbangan keseluruhan mix sebelum rekam:", knobs: [["VOKAL VS GITAR", "Vokal +2 dB", "Vokal tetap jelas"], ["HIGH", "Jam 12:30–01:00", "Tidak menusuk"], ["MID", "Pisahkan EQ", "Hindari bentrok"], ["LOW", "Jam 10:00–11:00", "Cegah mendem"], ["MAIN OUT", "0 dB", "Unity fader"], ["TARGET PEAK", "-6 s/d -9 dB", "Aman dari clip"]] }
       };
 
       function renderLiveMixerKnobs() {
-        var key = liveCheckMode === "full" ? "full_mix" : liveSingleSource;
-        var preset = MIXER_KNOB_PRESETS[key] || MIXER_KNOB_PRESETS.vocal;
-
-        document.getElementById("liveTargetLabel").textContent = preset.title;
-        document.getElementById("liveCalibrationDesc").textContent = preset.desc;
-
-        var grid = document.getElementById("mixerKnobGrid");
+        var p = KNOB_MAP[liveCheckMode === "full" ? "full_mix" : liveSingleSource] || KNOB_MAP.vocal;
+        document.getElementById("liveTargetLabel").textContent = p.title;
+        document.getElementById("liveCalibrationDesc").textContent = p.desc;
         var html = "";
-        for (var i = 0; i < preset.knobs.length; i++) {
-          var k = preset.knobs[i];
-          html += "<div class='knob-card'>" +
-            "<span>" + k[0] + "</span>" +
-            "<strong>" + k[1] + "</strong>" +
-            "<small>" + k[2] + "</small>" +
-          "</div>";
+        for (var i = 0; i < p.knobs.length; i++) {
+          html += "<div class='knob-card'><span>" + p.knobs[i][0] + "</span><strong>" + p.knobs[i][1] + "</strong><small>" + p.knobs[i][2] + "</small></div>";
         }
-        grid.innerHTML = html;
+        document.getElementById("mixerKnobGrid").innerHTML = html;
       }
 
       function populateAudioInputDevices() {
         if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
-        navigator.mediaDevices.enumerateDevices().then(function (devices) {
-          var sel = document.getElementById("audioInputDeviceSelect");
-          var current = sel.value;
-          var html = "<option value=''>Default Input PC / USB Mixer</option>";
-          var count = 1;
-          for (var i = 0; i < devices.length; i++) {
-            if (devices[i].kind === "audioinput") {
-              var label = devices[i].label || ("Audio Input Device #" + count++);
-              html += "<option value='" + devices[i].deviceId + "'>" + esc(label) + "</option>";
-            }
+        navigator.mediaDevices.enumerateDevices().then(function (devs) {
+          var sel = document.getElementById("audioInputDeviceSelect"), cur = sel.value;
+          var html = "<option value=''>Default Input Mixer / PC</option>", n = 1;
+          for (var i = 0; i < devs.length; i++) {
+            if (devs[i].kind === "audioinput") html += "<option value='" + devs[i].deviceId + "'>" + esc(devs[i].label || ("Input #" + n++)) + "</option>";
           }
-          sel.innerHTML = html;
-          if (current) sel.value = current;
+          sel.innerHTML = html; if (cur) sel.value = cur;
         }).catch(function () {});
       }
 
       function stopLiveMixerMonitor() {
-        if (liveAnimId) {
-          cancelAnimationFrame(liveAnimId);
-          liveAnimId = null;
-        }
-        if (liveStream) {
-          var tracks = liveStream.getTracks();
-          for (var i = 0; i < tracks.length; i++) tracks[i].stop();
-          liveStream = null;
-        }
-        if (liveMonitorGain) {
-          try { liveMonitorGain.disconnect(); } catch (e) {}
-          liveMonitorGain = null;
-        }
+        if (liveAnimId) { cancelAnimationFrame(liveAnimId); liveAnimId = null; }
+        if (liveStream) { liveStream.getTracks().forEach(function (t) { t.stop(); }); liveStream = null; }
+        if (liveMonitorGain) { try { liveMonitorGain.disconnect(); } catch (e) {} liveMonitorGain = null; }
         document.getElementById("btnStartLiveMonitor").textContent = "MULAI DENGAR MIXER";
-        document.getElementById("liveSignalStatus").textContent = "STANDBY (BELUM AKTIF)";
-        document.getElementById("liveSignalStatus").style.color = "#E31E14";
+        document.getElementById("liveSignalStatus").textContent = "STANDBY";
       }
 
       function toggleLiveMixerMonitor() {
-        if (liveStream) {
-          stopLiveMixerMonitor();
-          showToast("Monitor input mixer dihentikan");
-          return;
-        }
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          showToast("Browser tidak mendukung akses input audio langsung");
-          return;
-        }
-
+        if (liveStream) { stopLiveMixerMonitor(); showToast("Monitor dihentikan"); return; }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { showToast("Perangkat tidak mendukung"); return; }
         ensureAudioCtx();
         var devId = document.getElementById("audioInputDeviceSelect").value;
-        var constraints = {
-          audio: {
-            deviceId: devId ? { exact: devId } : undefined,
-            echoCancellation: false,
-            noiseSuppression: false,
-            autoGainControl: false
-          }
-        };
-
-        navigator.mediaDevices.getUserMedia(constraints).then(function (stream) {
-          liveStream = stream;
-          populateAudioInputDevices();
-          var micSource = audioCtx.createMediaStreamSource(stream);
-          liveAnalyser = audioCtx.createAnalyser();
-          liveAnalyser.fftSize = 2048;
-
-          liveMonitorGain = audioCtx.createGain();
-          liveMonitorGain.gain.value = document.getElementById("chkHeadphoneMonitor").checked ? 0.85 : 0.0;
-
-          micSource.connect(liveAnalyser);
-          liveAnalyser.connect(liveMonitorGain);
-          liveMonitorGain.connect(audioCtx.destination);
-
-          liveMaxHoldDb = -60.0;
-          document.getElementById("btnStartLiveMonitor").textContent = "HENTIKAN MONITOR";
-          document.getElementById("liveSignalStatus").textContent = "LIVE MONITORING AKTIF";
-          document.getElementById("liveSignalStatus").style.color = "#1B6B3A";
-          showToast("Terhubung ke input mixer secara real-time");
-
-          runLiveMixerLoop();
-        }).catch(function () {
-          showToast("Izin mikrofon/mixer ditolak atau perangkat tidak ditemukan");
-        });
+        navigator.mediaDevices.getUserMedia({ audio: { deviceId: devId ? { exact: devId } : undefined, echoCancellation: false, noiseSuppression: false, autoGainControl: false } })
+          .then(function (stream) {
+            liveStream = stream; populateAudioInputDevices();
+            var src = audioCtx.createMediaStreamSource(stream);
+            liveAnalyser = audioCtx.createAnalyser(); liveAnalyser.fftSize = 2048;
+            liveMonitorGain = audioCtx.createGain();
+            liveMonitorGain.gain.value = document.getElementById("chkHeadphoneMonitor").checked ? 0.8 : 0;
+            src.connect(liveAnalyser); liveAnalyser.connect(liveMonitorGain); liveMonitorGain.connect(audioCtx.destination);
+            liveMaxHoldDb = -60;
+            document.getElementById("btnStartLiveMonitor").textContent = "HENTIKAN MONITOR";
+            document.getElementById("liveSignalStatus").textContent = "LIVE AKTIF";
+            runLiveLoop();
+          }).catch(function () { showToast("Izin input audio ditolak"); });
       }
 
-      function runLiveMixerLoop() {
+      function runLiveLoop() {
         if (!liveAnalyser) return;
-        var timeData = new Float32Array(liveAnalyser.fftSize);
-        var freqData = new Uint8Array(liveAnalyser.frequencyBinCount);
-        var canvas = document.getElementById("liveSpectrumCanvas");
-        var ctx = canvas.getContext("2d");
-
-        function step() {
+        var td = new Float32Array(liveAnalyser.fftSize), fd = new Uint8Array(liveAnalyser.frequencyBinCount);
+        var canvas = document.getElementById("liveSpectrumCanvas"), ctx = canvas.getContext("2d");
+        function tick() {
           if (!liveStream) return;
-          liveAnalyser.getFloatTimeDomainData(timeData);
-          liveAnalyser.getByteFrequencyData(freqData);
-
-          var peak = 0;
-          var sumSq = 0;
-          for (var i = 0; i < timeData.length; i++) {
-            var v = Math.abs(timeData[i]);
-            if (v > peak) peak = v;
-            sumSq += v * v;
-          }
-
-          var peakDb = peak > 0.00001 ? (20 * Math.log10(peak)) : -60.0;
-          var rms = Math.sqrt(sumSq / timeData.length);
-          var rmsDb = rms > 0.00001 ? (20 * Math.log10(rms)) : -65.0;
-
-          if (peakDb > liveMaxHoldDb) liveMaxHoldDb = peakDb;
-
-          var pct = clamp(((peakDb + 60) / 60) * 100, 2, 100);
-          var fillEl = document.getElementById("liveMeterFill");
-          fillEl.style.width = pct + "%";
-          if (peakDb > -2.0) fillEl.style.background = "#E31E14";
-          else if (peakDb > -12.0) fillEl.style.background = "#F2B718";
-          else fillEl.style.background = "#25A25A";
-
-          document.getElementById("livePeakDb").textContent = peakDb.toFixed(1) + " dBFS";
+          liveAnalyser.getFloatTimeDomainData(td); liveAnalyser.getByteFrequencyData(fd);
+          var peak = 0, sum = 0;
+          for (var i = 0; i < td.length; i++) { var v = Math.abs(td[i]); if (v > peak) peak = v; sum += v * v; }
+          var pDb = peak > 1e-5 ? 20 * Math.log10(peak) : -60;
+          var rDb = Math.sqrt(sum / td.length) > 1e-5 ? 20 * Math.log10(Math.sqrt(sum / td.length)) : -65;
+          if (pDb > liveMaxHoldDb) liveMaxHoldDb = pDb;
+          document.getElementById("liveMeterFill").style.width = clamp(((pDb + 60) / 60) * 100, 2, 100) + "%";
+          document.getElementById("livePeakDb").textContent = pDb.toFixed(1) + " dBFS";
           document.getElementById("liveMaxHold").textContent = liveMaxHoldDb.toFixed(1) + " dBFS";
+          document.getElementById("liveNoiseFloor").textContent = rDb.toFixed(1) + " dB";
+          var diag = document.getElementById("liveRealtimeDiagnosis");
+          if (pDb > -1.5) diag.innerHTML = "<strong style='color:#E31E14;'>CLIPPING:</strong> Turunkan knob GAIN mixer.";
+          else if (pDb > -15) diag.innerHTML = "<strong style='color:#1B6B3A;'>LEVEL IDEAL:</strong> Siap direkam ke Audition.";
+          else diag.textContent = "Sinyal masuk terpantau (" + pDb.toFixed(1) + " dBFS).";
 
-          var pStat = document.getElementById("livePeakStatus");
-          var diagEl = document.getElementById("liveRealtimeDiagnosis");
-
-          if (peakDb > -1.5) {
-            pStat.textContent = "CLIPPING! Turunkan GAIN";
-            pStat.className = "warn";
-            diagEl.innerHTML = "<strong style='color:#E31E14;'>PERINGATAN CLIPPING (" + peakDb.toFixed(1) + " dBFS):</strong> Sinyal terlalu keras! Putar knob <strong>GAIN</strong> pada mixer berlawanan arah jarum jam hingga puncak berada di -6 s/d -12 dBFS.";
-          } else if (peakDb > -15.0 && peakDb <= -3.0) {
-            pStat.textContent = "Level Ideal Rekaman";
-            pStat.className = "";
-            diagEl.innerHTML = "<strong style='color:#1B6B3A;'>SINYAL IDEAL (" + peakDb.toFixed(1) + " dBFS):</strong> Headroom aman untuk direkam ke Adobe Audition. Pertahankan posisi knob GAIN saat ini.";
-          } else if (peakDb > -38.0) {
-            pStat.textContent = "Sinyal Terlalu Pelan";
-            pStat.className = "warn";
-            diagEl.innerHTML = "<strong>SINYAL MASIH PELAN (" + peakDb.toFixed(1) + " dBFS):</strong> Naikkan sedikit knob <strong>GAIN</strong> atau fader channel mixer agar suara tidak tenggelam oleh noise lantai.";
-          } else {
-            pStat.textContent = "Hening / Noise Floor";
-            pStat.className = "";
-            document.getElementById("liveNoiseFloor").textContent = rmsDb.toFixed(1) + " dB";
-            var nStat = document.getElementById("liveNoiseStatus");
-            if (rmsDb > -45.0) {
-              nStat.textContent = "Desis Mixer Tinggi!";
-              nStat.className = "warn";
-            } else {
-              nStat.textContent = "Noise Lantai Bersih";
-              nStat.className = "";
-            }
-          }
-
-          var lowSum = 0, midSum = 0, highSum = 0;
-          for (var b = 1; b < 180; b++) {
-            if (b < 15) lowSum += freqData[b];
-            else if (b < 75) midSum += freqData[b];
-            else highSum += freqData[b];
-          }
-          var lowAvg = lowSum / 14;
-          var midAvg = midSum / 60;
-          var highAvg = highSum / 105;
-
-          var fbEl = document.getElementById("liveFreqBalance");
-          var fnEl = document.getElementById("liveFreqNote");
-          if (peakDb > -35) {
-            if (lowAvg > midAvg * 1.35) {
-              fbEl.textContent = "Low Berlebih";
-              fnEl.textContent = "Kurangi knob LOW mixer";
-              fnEl.className = "warn";
-            } else if (highAvg > midAvg * 0.9) {
-              fbEl.textContent = "Terlalu Tajam";
-              fnEl.textContent = "Kurangi knob HIGH mixer";
-              fnEl.className = "warn";
-            } else {
-              fbEl.textContent = "Tone Seimbang";
-              fnEl.textContent = "EQ Mixer Sudah Pas";
-              fnEl.className = "";
-            }
-          }
-
-          var w = canvas.width, h = canvas.height;
-          ctx.clearRect(0, 0, w, h);
-          var bars = 96;
-          var barW = (w / bars) - 2;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          var bars = 80, bw = (canvas.width / bars) - 2;
           for (var x = 0; x < bars; x++) {
-            var val = freqData[x * 2] / 255;
-            var bh = clamp(val * (h * 0.9), 3, h - 8);
-            ctx.fillStyle = val > 0.85 ? "#E31E14" : "#C4AE8D";
-            ctx.fillRect(x * (w / bars) + 1, h - bh, Math.max(2, barW), bh);
+            var bh = clamp((fd[x * 2] / 255) * (canvas.height * 0.9), 3, canvas.height - 8);
+            ctx.fillStyle = "#C4AE8D";
+            ctx.fillRect(x * (canvas.width / bars) + 1, canvas.height - bh, Math.max(2, bw), bh);
           }
-
-          liveAnimId = requestAnimationFrame(step);
+          liveAnimId = requestAnimationFrame(tick);
         }
-        step();
+        tick();
       }
 
-      /* ==================== RIWAYAT PROJECT / SETTING SEBELUMNYA ==================== */
+      /* ==================== RIWAYAT PROJECT ==================== */
       function renderArchive() {
-        var list = [];
-        try { list = JSON.parse(getStore(KEY_SAVED) || "[]"); } catch (e) { list = []; }
+        var list = []; try { list = JSON.parse(getStore(KEY_SAVED) || "[]"); } catch (e) { list = []; }
         document.getElementById("savedCount").textContent = list.length;
         var grid = document.getElementById("savedArchiveGrid");
-
-        if (!list.length) {
-          grid.innerHTML = "<p style='color:var(--ink-muted); font-size:0.86rem; margin-top:12px;'>Belum ada riwayat project tersimpan. Atur mode track lalu klik Simpan Project.</p>";
-          return;
-        }
-
+        if (!list.length) { grid.innerHTML = "<p style='color:var(--ink-muted); margin-top:10px;'>Belum ada project tersimpan.</p>"; return; }
         var html = "";
         for (var i = 0; i < list.length; i++) {
-          var item = list[i];
-          var modeText = item.sessionMode === "single" ? "1 Track Gabungan" : ("Multitrack (" + item.activeTrackCount + " Tracks)");
-          html += "<div class='saved-preset-card'>" +
-            "<div>" +
-              "<div style='display:flex; justify-content:space-between; align-items:center; gap:8px;'>" +
-                "<strong style='font-size:1.05rem;'>" + esc(item.title) + "</strong>" +
-                "<span class='fx-badge'>" + item.activeGenre.toUpperCase() + "</span>" +
-              "</div>" +
-              "<div style='font-size:0.75rem; color:var(--ink-muted); margin:6px 0 10px;'>" + item.date + " • " + modeText + "</div>" +
-              "<div class='param-grid'>" +
-                "<span class='p-chip'>File: <b>" + esc(item.fileName || "Sinyal Standar") + "</b></span>" +
-                "<span class='p-chip'>Peak: <b>" + item.metrics.peakDb + " dB</b></span>" +
-                "<span class='p-chip'>Noise: <b>" + item.metrics.noiseDb + " dB</b></span>" +
-              "</div>" +
-            "</div>" +
-            "<div style='display:flex; gap:8px;'>" +
-              "<button type='button' class='btn-ink' style='padding:8px 14px; font-size:0.74rem;' data-load='" + item.id + "'>MUAT KE STUDIO</button>" +
-              "<button type='button' class='btn-outline' style='padding:8px 14px; font-size:0.74rem;' data-del='" + item.id + "'>HAPUS</button>" +
-            "</div>" +
-          "</div>";
+          var p = list[i];
+          html += "<div class='saved-preset-card'><div><strong>" + esc(p.title) + "</strong><div style='font-size:0.74rem; color:var(--ink-muted); margin:4px 0 8px;'>" + p.date + "</div><span class='p-chip'>File: <b>" + esc(p.fileName) + "</b></span></div><div style='display:flex; gap:8px;'><button type='button' class='btn-ink' data-load='" + p.id + "'>MUAT</button><button type='button' class='btn-outline' data-del='" + p.id + "'>HAPUS</button></div></div>";
         }
         grid.innerHTML = html;
       }
 
-      /* ==================== EVENT LISTENERS ==================== */
+      /* ==================== EVENTS ==================== */
       document.getElementById("btnLoginSubmit").addEventListener("click", handleLogin);
-      document.getElementById("loginPinInput").addEventListener("keydown", function (e) {
-        if (e.key === "Enter") { e.preventDefault(); handleLogin(); }
-      });
+      document.getElementById("loginPinInput").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); handleLogin(); } });
       document.getElementById("btnLogout").addEventListener("click", handleLogout);
 
-      var navBtns = document.querySelectorAll(".nav-btn");
-      for (var n = 0; n < navBtns.length; n++) {
-        navBtns[n].addEventListener("click", function () {
-          for (var x = 0; x < navBtns.length; x++) navBtns[x].classList.remove("active");
+      document.querySelectorAll(".nav-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".nav-btn").forEach(function (b) { b.classList.remove("active"); });
           this.classList.add("active");
-          var targetId = this.getAttribute("data-view");
-          var views = document.querySelectorAll(".view-section");
-          for (var y = 0; y < views.length; y++) views[y].classList.remove("active");
-          document.getElementById(targetId).classList.add("active");
-          if (targetId === "liveMixerView") populateAudioInputDevices();
+          var v = this.getAttribute("data-view");
+          document.querySelectorAll(".view-section").forEach(function (s) { s.classList.remove("active"); });
+          document.getElementById(v).classList.add("active");
+          if (v === "liveMixerView") populateAudioInputDevices();
         });
-      }
-
-      document.getElementById("btnModeSingle").addEventListener("click", function () {
-        sessionMode = "single";
-        this.classList.add("active");
-        document.getElementById("btnModeMulti").classList.remove("active");
-        document.getElementById("statusSummaryText").innerHTML = "Mode aktif: <strong>1 Track Gabungan (Stereo Mix)</strong>. Vokal dan instrumen diproses dalam satu bus dengan Dynamic EQ dan Multiband Compressor.";
-        renderTrackPills();
-        renderEffectsRack();
       });
 
+      document.getElementById("btnModeSingle").addEventListener("click", function () {
+        sessionMode = "single"; this.classList.add("active"); document.getElementById("btnModeMulti").classList.remove("active");
+        renderTrackPills(); renderEffectsRack();
+      });
       document.getElementById("btnModeMulti").addEventListener("click", function () {
-        sessionMode = "multitrack";
-        this.classList.add("active");
-        document.getElementById("btnModeSingle").classList.remove("active");
-        document.getElementById("statusSummaryText").innerHTML = "Mode aktif: <strong>Multitrack (" + activeTrackCount + " Track)</strong>. Gunakan 2 dropdown di panel kanan untuk memilih jumlah trek dan instrumen tiap trek.";
-        renderTrackPills();
-        renderEffectsRack();
+        sessionMode = "multitrack"; this.classList.add("active"); document.getElementById("btnModeSingle").classList.remove("active");
+        renderTrackPills(); renderEffectsRack();
       });
 
       document.getElementById("trackCountSelect").addEventListener("change", function () {
         activeTrackCount = Number(this.value);
         if (selectedTrackIndex >= activeTrackCount) selectedTrackIndex = 0;
-        document.getElementById("statusSummaryText").innerHTML = "Mode aktif: <strong>Multitrack (" + activeTrackCount + " Track)</strong>. Pilih trek lalu ubah jenis instrumennya pada dropdown kedua.";
-        renderTrackPills();
-        renderEffectsRack();
+        renderTrackPills(); renderEffectsRack();
       });
-
       document.getElementById("trackInstrumentSelect").addEventListener("change", function () {
         trackAssignments[selectedTrackIndex] = this.value;
-        renderTrackPills();
-        renderEffectsRack();
-        var prof = INSTRUMENT_CATALOG[this.value];
-        if (prof) showToast("Track " + (selectedTrackIndex + 1) + " diatur ke " + prof.label);
+        applyInstrumentProfileToParams(this.value);
+        renderTrackPills(); renderEffectsRack();
       });
 
-      var genreBtns = document.querySelectorAll("#genrePillBar .cat-item");
-      for (var g = 0; g < genreBtns.length; g++) {
-        genreBtns[g].addEventListener("click", function () {
-          for (var x = 0; x < genreBtns.length; x++) genreBtns[x].classList.remove("active");
-          this.classList.add("active");
-          activeGenre = this.getAttribute("data-genre");
-          renderEffectsRack();
+      document.querySelectorAll("#genrePillBar .cat-item").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.querySelectorAll("#genrePillBar .cat-item").forEach(function (x) { x.classList.remove("active"); });
+          this.classList.add("active"); activeGenre = this.getAttribute("data-genre"); renderEffectsRack();
         });
-      }
+      });
 
       document.getElementById("audioFileInput").addEventListener("change", function (e) {
-        var file = e.target.files[0];
-        if (!file) return;
-        loadedFileName = file.name;
-        document.getElementById("fileNameLabel").textContent = file.name;
+        var f = e.target.files[0]; if (!f) return;
+        loadedFileName = f.name; document.getElementById("fileNameLabel").textContent = f.name;
         ensureAudioCtx();
-        var reader = new FileReader();
-        reader.onload = function (ev) {
+        var r = new FileReader();
+        r.onload = function (ev) {
           audioCtx.decodeAudioData(ev.target.result, function (buf) {
-            decodedBuffer = buf;
-            analyzeAudioBuffer(buf);
-            renderEffectsRack();
-            showToast("Audio dianalisis & parameter Audition diperbarui");
-          }, function () {
-            showToast("Format audio tidak didukung browser");
-          });
+            decodedBuffer = buf; analyzeAudioBuffer(buf); renderEffectsRack(); showToast("Audio siap di-Adjust & Download");
+          }, function () { showToast("Format tidak didukung"); });
         };
-        reader.readAsArrayBuffer(file);
+        r.readAsArrayBuffer(f);
       });
 
       document.getElementById("btnPlayPause").addEventListener("click", togglePlayback);
+      document.getElementById("btnToggleFX").addEventListener("click", function () { fxEnabled = !fxEnabled; updateLiveAudioNodes(); });
+      document.getElementById("btnResetAdjust").addEventListener("click", function () { resetCorrectionParamsToDefault(); renderEffectsRack(); updateLiveAudioNodes(); showToast("Adjust direset"); });
 
-      document.getElementById("btnToggleFX").addEventListener("click", function () {
-        fxEnabled = !fxEnabled;
-        updateLiveAudioNodes();
+      document.getElementById("btnDownloadWav").addEventListener("click", function () {
+        document.getElementById("exportStatusText").textContent = "Merender .WAV...";
+        renderOffline(function (buf) {
+          saveFile(toWavBlob(buf), baseName() + ".wav");
+          document.getElementById("exportStatusText").textContent = "Selesai unduh .WAV";
+          showToast("Download .WAV berhasil!");
+        });
       });
 
-      document.getElementById("btnReanalyze").addEventListener("click", function () {
-        if (decodedBuffer) {
-          analyzeAudioBuffer(decodedBuffer);
-          renderEffectsRack();
-          showToast("Scan ulang selesai");
-        } else {
-          showToast("Upload file audio terlebih dahulu");
-        }
+      document.getElementById("btnDownloadMp3").addEventListener("click", function () {
+        document.getElementById("exportStatusText").textContent = "Merender .MP3...";
+        renderOffline(function (buf) {
+          var mp3 = toMp3Blob(buf);
+          if (mp3) {
+            saveFile(mp3, baseName() + ".mp3");
+            document.getElementById("exportStatusText").textContent = "Selesai unduh .MP3";
+            showToast("Download .MP3 berhasil!");
+          } else {
+            saveFile(toWavBlob(buf), baseName() + ".wav");
+            showToast("MP3 offline, diunduh sebagai .WAV");
+          }
+        });
       });
 
       document.getElementById("btnCopyRack").addEventListener("click", function () {
-        var cards = document.querySelectorAll("#rackContainer .fx-card");
-        var assignedCode = trackAssignments[selectedTrackIndex] || "lead_vocal";
-        var prof = INSTRUMENT_CATALOG[assignedCode] || INSTRUMENT_CATALOG.lead_vocal;
-        var lines = [
-          "=== AUDIO MIX MASTERING 'BY REGI MARDIANTO' ===",
-          "Mode: " + (sessionMode === "single" ? "1 Track Gabungan" : ("Multitrack (" + activeTrackCount + " Tracks) - Track " + (selectedTrackIndex + 1) + ": " + prof.label)),
-          "Genre: " + activeGenre.toUpperCase()
-        ];
-        for (var i = 0; i < cards.length; i++) {
-          lines.push("\n" + cards[i].innerText.replace(/\n+/g, " | "));
-        }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(lines.join("\n"));
-        }
-        showToast("Seluruh resep Effects Rack disalin");
+        var txt = "Gain:" + fmtDb(correctionParams.inputGainDb) + " | HPF:" + correctionParams.hpfFreq + "Hz | 260Hz:" + fmtDb(correctionParams.mudCutDb) + " | 3.2kHz:" + fmtDb(correctionParams.presenceDb) + " | 9kHz:" + fmtDb(correctionParams.airDb) + " | Comp:" + correctionParams.compThreshDb + "dB/" + correctionParams.compRatio + ":1 | Out:" + fmtDb(correctionParams.outputBoostDb);
+        if (navigator.clipboard) navigator.clipboard.writeText(txt);
+        showToast("Resep Adjust disalin");
       });
 
       document.getElementById("btnSavePreset").addEventListener("click", function () {
-        var input = document.getElementById("presetNameInput");
-        var title = input.value.trim() || ("Project Mix " + Date.now().toString().slice(-4));
-        var list = [];
-        try { list = JSON.parse(getStore(KEY_SAVED) || "[]"); } catch (e) { list = []; }
-        list.unshift({
-          id: Date.now(),
-          title: title,
-          date: new Date().toLocaleString("id-ID"),
-          fileName: loadedFileName,
-          sessionMode: sessionMode,
-          activeTrackCount: activeTrackCount,
-          selectedTrackIndex: selectedTrackIndex,
-          trackAssignments: trackAssignments.slice(),
-          activeGenre: activeGenre,
-          metrics: JSON.parse(JSON.stringify(audioMetrics))
-        });
-        setStore(KEY_SAVED, JSON.stringify(list));
-        input.value = "";
-        renderArchive();
-        showToast("Project & setting disimpan ke riwayat");
+        var inp = document.getElementById("presetNameInput");
+        var title = inp.value.trim() || ("Project " + Date.now().toString().slice(-4));
+        var list = []; try { list = JSON.parse(getStore(KEY_SAVED) || "[]"); } catch (e) { list = []; }
+        list.unshift({ id: Date.now(), title: title, date: new Date().toLocaleString("id-ID"), fileName: loadedFileName, sessionMode: sessionMode, activeTrackCount: activeTrackCount, selectedTrackIndex: selectedTrackIndex, trackAssignments: trackAssignments.slice(), correctionParams: JSON.parse(JSON.stringify(correctionParams)), activeGenre: activeGenre, metrics: JSON.parse(JSON.stringify(audioMetrics)) });
+        setStore(KEY_SAVED, JSON.stringify(list)); inp.value = ""; renderArchive(); showToast("Project disimpan");
       });
 
       document.getElementById("savedArchiveGrid").addEventListener("click", function (e) {
-        var loadId = e.target.getAttribute("data-load");
-        var delId = e.target.getAttribute("data-del");
-        var list = [];
-        try { list = JSON.parse(getStore(KEY_SAVED) || "[]"); } catch (err) { list = []; }
-
-        if (loadId) {
-          for (var i = 0; i < list.length; i++) {
-            if (String(list[i].id) === String(loadId)) {
-              var p = list[i];
-              sessionMode = p.sessionMode;
-              activeTrackCount = p.activeTrackCount;
-              selectedTrackIndex = p.selectedTrackIndex || 0;
-              if (p.trackAssignments && p.trackAssignments.length) {
-                trackAssignments = p.trackAssignments.slice();
-              }
-              activeGenre = p.activeGenre;
-              audioMetrics = JSON.parse(JSON.stringify(p.metrics));
-
-              document.getElementById("btnModeSingle").classList.toggle("active", sessionMode === "single");
-              document.getElementById("btnModeMulti").classList.toggle("active", sessionMode === "multitrack");
-              document.getElementById("trackCountSelect").value = String(activeTrackCount);
-
-              var gBtns = document.querySelectorAll("#genrePillBar .cat-item");
-              for (var k = 0; k < gBtns.length; k++) {
-                gBtns[k].classList.toggle("active", gBtns[k].getAttribute("data-genre") === activeGenre);
-              }
-
-              updateMetricsUI();
-              renderTrackPills();
-              renderEffectsRack();
-              document.querySelector("[data-view='studioView']").click();
-              showToast("Project dimuat ke Studio");
-              break;
-            }
+        var lid = e.target.getAttribute("data-load"), did = e.target.getAttribute("data-del");
+        var list = []; try { list = JSON.parse(getStore(KEY_SAVED) || "[]"); } catch (err) { list = []; }
+        if (lid) {
+          var p = list.find(function (x) { return String(x.id) === String(lid); });
+          if (p) {
+            sessionMode = p.sessionMode; activeTrackCount = p.activeTrackCount; selectedTrackIndex = p.selectedTrackIndex || 0;
+            if (p.trackAssignments) trackAssignments = p.trackAssignments.slice();
+            if (p.correctionParams) correctionParams = JSON.parse(JSON.stringify(p.correctionParams));
+            activeGenre = p.activeGenre; audioMetrics = JSON.parse(JSON.stringify(p.metrics));
+            updateMetricsUI(); renderTrackPills(); renderEffectsRack(); updateLiveAudioNodes();
+            document.querySelector("[data-view='studioView']").click(); showToast("Project dimuat");
           }
-        } else if (delId) {
-          list = list.filter(function (x) { return String(x.id) !== String(delId); });
-          setStore(KEY_SAVED, JSON.stringify(list));
-          renderArchive();
-          showToast("Project dihapus");
+        } else if (did) {
+          setStore(KEY_SAVED, JSON.stringify(list.filter(function (x) { return String(x.id) !== String(did); })));
+          renderArchive(); showToast("Dihapus");
         }
       });
 
-      document.getElementById("btnClearSaved").addEventListener("click", function () {
-        delStore(KEY_SAVED);
-        renderArchive();
-        showToast("Semua riwayat project dihapus");
-      });
+      document.getElementById("btnClearSaved").addEventListener("click", function () { delStore(KEY_SAVED); renderArchive(); });
+      document.getElementById("btnClearLoginHist").addEventListener("click", function () { delStore(KEY_LOGIN_HIST); renderLoginHistory(); });
 
-      document.getElementById("btnClearLoginHist").addEventListener("click", function () {
-        delStore(KEY_LOGIN_HIST);
-        renderLoginHistory();
-        showToast("Riwayat login dibersihkan");
-      });
-
-      /* ==================== LIVE MIXER VIEW EVENTS ==================== */
-      document.getElementById("btnCheckSingle").addEventListener("click", function () {
-        liveCheckMode = "single";
-        this.classList.add("active");
-        document.getElementById("btnCheckFull").classList.remove("active");
-        document.getElementById("singleSourcePickerWrap").style.display = "block";
-        renderLiveMixerKnobs();
-      });
-
-      document.getElementById("btnCheckFull").addEventListener("click", function () {
-        liveCheckMode = "full";
-        this.classList.add("active");
-        document.getElementById("btnCheckSingle").classList.remove("active");
-        document.getElementById("singleSourcePickerWrap").style.display = "none";
-        renderLiveMixerKnobs();
-      });
-
-      document.getElementById("liveSingleSourceSelect").addEventListener("change", function () {
-        liveSingleSource = this.value;
-        renderLiveMixerKnobs();
-      });
-
+      document.getElementById("btnCheckSingle").addEventListener("click", function () { liveCheckMode = "single"; this.classList.add("active"); document.getElementById("btnCheckFull").classList.remove("active"); document.getElementById("singleSourcePickerWrap").style.display = "block"; renderLiveMixerKnobs(); });
+      document.getElementById("btnCheckFull").addEventListener("click", function () { liveCheckMode = "full"; this.classList.add("active"); document.getElementById("btnCheckSingle").classList.remove("active"); document.getElementById("singleSourcePickerWrap").style.display = "none"; renderLiveMixerKnobs(); });
+      document.getElementById("liveSingleSourceSelect").addEventListener("change", function () { liveSingleSource = this.value; renderLiveMixerKnobs(); });
       document.getElementById("btnStartLiveMonitor").addEventListener("click", toggleLiveMixerMonitor);
+      document.getElementById("chkHeadphoneMonitor").addEventListener("change", function () { if (liveMonitorGain) liveMonitorGain.gain.value = this.checked ? 0.8 : 0; });
+      document.getElementById("btnResetPeakHold").addEventListener("click", function () { liveMaxHoldDb = -60; document.getElementById("liveMaxHold").textContent = "-60.0 dBFS"; });
 
-      document.getElementById("chkHeadphoneMonitor").addEventListener("change", function () {
-        if (liveMonitorGain) {
-          liveMonitorGain.gain.value = this.checked ? 0.85 : 0.0;
-        }
-      });
-
-      document.getElementById("btnResetPeakHold").addEventListener("click", function () {
-        liveMaxHoldDb = -60.0;
-        document.getElementById("liveMaxHold").textContent = "-60.0 dBFS";
-        showToast("Peak Hold direset");
-      });
-
-      var existingSession = getStore(KEY_SESSION);
-      if (existingSession) {
-        try {
-          var parsed = JSON.parse(existingSession);
-          openApp(parsed.user || "Regi mardianto");
-        } catch (e) {
-          openApp("Regi mardianto");
-        }
-      }
-
-      if ("serviceWorker" in navigator) {
-        navigator.serviceWorker.register("sw.js").catch(function () {});
-      }
+      document.getElementById("loginPinInput").value = "";
+      var sess = getStore(KEY_SESSION);
+      if (sess) { try { openApp(JSON.parse(sess).user || "Regi mardianto"); } catch (e) { openApp("Regi mardianto"); } }
+      if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
     })();
   </script>
 </body>
