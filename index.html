@@ -251,9 +251,13 @@
     /* LIVE MIXER MONITOR */
     .mixer-knob-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 10px; }
     @media (max-width: 580px) { .mixer-knob-grid { grid-template-columns: repeat(2, 1fr); } }
-    .knob-card { background: rgba(255, 255, 255, 0.75); border: 1.5px solid var(--ink-black); border-radius: 12px; padding: 10px; text-align: center; }
+    .knob-card { background: rgba(255, 255, 255, 0.75); border: 1.5px solid var(--ink-black); border-radius: 12px; padding: 10px; text-align: center; transition: background 0.15s ease, border-color 0.15s ease; }
+    .knob-card.alert-up { background: rgba(27, 107, 58, 0.14); border-color: #1B6B3A; }
+    .knob-card.alert-down { background: rgba(227, 30, 20, 0.14); border-color: var(--accent-red); }
     .knob-card span { display: block; font-size: 0.66rem; font-weight: 700; color: var(--ink-muted); }
-    .knob-card strong { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; color: var(--accent-red); margin: 3px 0; }
+    .knob-card strong { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; color: var(--ink-black); margin: 3px 0; }
+    .knob-card.alert-up strong { color: #1B6B3A; }
+    .knob-card.alert-down strong { color: var(--accent-red); }
     .knob-card small { display: block; font-size: 0.68rem; line-height: 1.3; }
     .live-meter-bar { width: 100%; height: 16px; background: #141413; border-radius: 999px; overflow: hidden; border: 1.5px solid var(--ink-black); margin: 8px 0; }
     .live-meter-fill { height: 100%; width: 4%; background: #25A25A; transition: width 0.06s linear; }
@@ -522,7 +526,7 @@
         <div class="right-sand-panel">
           <div class="right-header">
             <h2 class="display-font" style="font-size:1.4rem;">REKOMENDASI KNOB MIXER</h2>
-            <span class="fx-badge" id="liveTargetLabel">1 SUMBER: VOKAL UTAMA</span>
+            <span class="fx-badge" id="liveTargetLabel">1 SUMBER: VOKAL</span>
           </div>
           <p style="font-size:0.78rem; margin-bottom:10px;" id="liveCalibrationDesc"></p>
           <div class="mixer-knob-grid" id="mixerKnobGrid"></div>
@@ -560,7 +564,8 @@
     </div>
   </div>
 
-  <div id="toast" class="toast">Tersimpan</div><script>
+  <div id="toast" class="toast">Tersimpan</div>
+  <script>
     (function () {
       var VALID_PIN = "1111";
       var KEY_SESSION = "regi_audiomix_session_full_v1";
@@ -1058,28 +1063,154 @@
 
       function baseName() { return (loadedFileName || "Audio_Mix").replace(/\.[^/.]+$/, "") + "_Koreksi"; }
 
-      /* ==================== LIVE MIXER ==================== */
+      /* ==================== LIVE MIXER & KOREKSI KNOB REAL-TIME ==================== */
       var liveCheckMode = "single", liveSingleSource = "vocal", liveStream = null, liveAnalyser = null, liveMonitorGain = null, liveAnimId = null, liveMaxHoldDb = -60.0;
+      var lastLiveAdviceMs = 0;
 
       var KNOB_MAP = {
-        vocal: { title: "1 SUMBER: VOKAL", desc: "Kalibrasi channel mic sebelum merekam:", knobs: [["GAIN", "Jam 10:30–11:30", "Hindari klip merah"], ["HIGH", "Jam 01:00", "Clarity vokal"], ["MID", "Jam 12:30", "Isi vokal"], ["LOW", "Jam 10:30", "Kurangi dentuman"], ["FX", "Jam 09:30", "Secukupnya"], ["PAN", "L / Center", "Sesuai trek"]] },
-        guitar_nylon: { title: "1 SUMBER: GITAR NILON", desc: "Kalibrasi channel gitar nilon/akustik:", knobs: [["GAIN", "Jam 11:00–12:00", "Aman tanpa clip"], ["HIGH", "Jam 01:30", "Detail petikan"], ["MID", "Jam 11:00", "Kurangi bodi boxy"], ["LOW", "Jam 10:00", "Hindari boomy"], ["FX", "Jam 09:00", "Minimal"], ["PAN", "R / Center", "Sesuai trek"]] },
-        guitar_electric: { title: "1 SUMBER: GITAR ELEKTRIK", desc: "Kalibrasi input gitar elektrik:", knobs: [["GAIN", "Jam 10:00–11:00", "Jaga headroom"], ["HIGH", "Jam 12:30", "Seimbang"], ["MID", "Jam 01:30", "Fokus melodi"], ["LOW", "Jam 10:00", "Cut low"], ["FX", "Jam 10:00", "Secukupnya"], ["PAN", "R 20%", "Berikan ruang"]] },
-        bass: { title: "1 SUMBER: BASS", desc: "Kalibrasi saluran bass:", knobs: [["GAIN", "Jam 11:00", "Stabil"], ["HIGH", "Jam 11:00", "Kurangi gesekan"], ["MID", "Jam 01:00", "Jelas di HP"], ["LOW", "Jam 01:00", "Fondasi low"], ["FX", "Mati (0%)", "Tetap kering"], ["PAN", "Center", "Tengah"]] },
-        keys: { title: "1 SUMBER: KEYBOARD", desc: "Kalibrasi line-in keyboard/piano:", knobs: [["GAIN", "Jam 10:30", "Line level"], ["HIGH", "Jam 12:30", "Bersih"], ["MID", "Jam 11:00", "Beri ruang vokal"], ["LOW", "Jam 10:30", "Cegah menumpuk"], ["FX", "Jam 09:00", "Ringan"], ["PAN", "L 30%", "Stereo"]] },
-        percussion: { title: "1 SUMBER: PERKUSI", desc: "Kalibrasi cajon/perkusi:", knobs: [["GAIN", "Jam 10:00", "Headroom transient"], ["HIGH", "Jam 01:30", "Detail snare/shaker"], ["MID", "Jam 09:30", "Cut kardus"], ["LOW", "Jam 01:00", "Punch low"], ["FX", "Jam 08:30", "Tipis"], ["PAN", "Center", "Tengah"]] },
-        full_mix: { title: "FULL VOKAL + INSTRUMEN", desc: "Cek keseimbangan keseluruhan mix sebelum rekam:", knobs: [["VOKAL VS GITAR", "Vokal +2 dB", "Vokal tetap jelas"], ["HIGH", "Jam 12:30–01:00", "Tidak menusuk"], ["MID", "Pisahkan EQ", "Hindari bentrok"], ["LOW", "Jam 10:00–11:00", "Cegah mendem"], ["MAIN OUT", "0 dB", "Unity fader"], ["TARGET PEAK", "-6 s/d -9 dB", "Aman dari clip"]] }
+        vocal: {
+          title: "1 SUMBER: VOKAL",
+          desc: "Saran real-time GAIN, HIGH, MID, LOW, FX & PAN untuk kanal vokal:",
+          targetLowRel: -3.5, targetMidRel: 2.5, targetHighRel: 2.0,
+          fxBase: "Jam 09:30", fxHint: "Reverb tipis agar vokal tidak tenggelam",
+          panBase: "Center (Jam 12)", panHint: "Fokus vokal di tengah"
+        },
+        guitar_nylon: {
+          title: "1 SUMBER: GITAR NILON",
+          desc: "Saran real-time GAIN, HIGH, MID, LOW, FX & PAN untuk gitar nilon/akustik:",
+          targetLowRel: -2.5, targetMidRel: 0.0, targetHighRel: 3.0,
+          fxBase: "Jam 09:00", fxHint: "Room/reverb ringan menjaga petikan",
+          panBase: "Jam 01:30 (R 22%)", panHint: "Beri ruang untuk vokal"
+        },
+        guitar_electric: {
+          title: "1 SUMBER: GITAR ELEKTRIK",
+          desc: "Saran real-time GAIN, HIGH, MID, LOW, FX & PAN untuk gitar elektrik:",
+          targetLowRel: -3.0, targetMidRel: 3.0, targetHighRel: 1.0,
+          fxBase: "Jam 09:30", fxHint: "Sesuaikan dengan drive/delay pedal",
+          panBase: "Jam 01:30 (R 20%)", panHint: "Seimbang dengan instrumen lain"
+        },
+        bass: {
+          title: "1 SUMBER: BASS",
+          desc: "Saran real-time GAIN, HIGH, MID, LOW, FX & PAN untuk saluran bass:",
+          targetLowRel: 3.5, targetMidRel: 1.0, targetHighRel: -3.0,
+          fxBase: "Mati / Jam 07:00", fxHint: "Jaga low-end tetap padat & kering",
+          panBase: "Center (Jam 12)", panHint: "Fundamental di tengah"
+        },
+        keys: {
+          title: "1 SUMBER: KEYBOARD",
+          desc: "Saran real-time GAIN, HIGH, MID, LOW, FX & PAN untuk line-in keyboard/piano:",
+          targetLowRel: -1.5, targetMidRel: 0.0, targetHighRel: 2.0,
+          fxBase: "Jam 09:30", fxHint: "Stereo/reverb halus agar tidak menumpuk",
+          panBase: "Jam 10:30 (L 30%)", panHint: "Pisahkan arah dari vokal"
+        },
+        percussion: {
+          title: "1 SUMBER: PERKUSI",
+          desc: "Saran real-time GAIN, HIGH, MID, LOW, FX & PAN untuk cajon/perkusi:",
+          targetLowRel: 2.0, targetMidRel: -2.0, targetHighRel: 3.0,
+          fxBase: "Jam 08:30", fxHint: "Sangat tipis agar transient tetap tajam",
+          panBase: "Center (Jam 12)", panHint: "Punch cajon tetap terpusat"
+        },
+        full_mix: {
+          title: "FULL VOKAL + INSTRUMEN",
+          desc: "Saran real-time keseimbangan GAIN, HIGH, MID, LOW, FX & PAN gabungan:",
+          targetLowRel: -1.0, targetMidRel: 1.5, targetHighRel: 2.0,
+          fxBase: "Jam 09:00–10:00", fxHint: "Jaga vokal & instrumen tetap terpisah jelas",
+          panBase: "Vokal L • Musik R", panHint: "Pisahkan L/R jika split track Audition"
+        }
       };
 
-      function renderLiveMixerKnobs() {
-        var p = KNOB_MAP[liveCheckMode === "full" ? "full_mix" : liveSingleSource] || KNOB_MAP.vocal;
+      function getActiveMixerProfile() {
+        return KNOB_MAP[liveCheckMode === "full" ? "full_mix" : liveSingleSource] || KNOB_MAP.vocal;
+      }
+
+      function computeEqStep(diffDb, posText, negText, neutralHint) {
+        if (Math.abs(diffDb) < 1.5) {
+          return { val: "Tahan (0 dB)", hint: neutralHint, cls: "" };
+        }
+        if (diffDb >= 4.0) {
+          return { val: "Tambah +4 dB", hint: posText + " (putar searah jarum jam)", cls: "alert-up" };
+        }
+        if (diffDb >= 1.5) {
+          return { val: "Tambah +2 dB", hint: posText + " (naikkan sedikit)", cls: "alert-up" };
+        }
+        if (diffDb <= -4.0) {
+          return { val: "Kurangi -4 dB", hint: negText + " (putar berlawanan jarum jam)", cls: "alert-down" };
+        }
+        return { val: "Kurangi -2 dB", hint: negText + " (turunkan sedikit)", cls: "alert-down" };
+      }
+
+      function renderLiveMixerKnobs(liveAnalysis) {
+        var p = getActiveMixerProfile();
         document.getElementById("liveTargetLabel").textContent = p.title;
         document.getElementById("liveCalibrationDesc").textContent = p.desc;
+
+        var gainItem = { val: "Jam 11:00 (0 dB)", hint: "Target peak -12 s/d -6 dBFS", cls: "" };
+        var highItem = { val: "Jam 12:00 (0 dB)", hint: "Kejernihan & air frekuensi atas", cls: "" };
+        var midItem  = { val: "Jam 12:00 (0 dB)", hint: "Body & artikulasi mid", cls: "" };
+        var lowItem  = { val: "Jam 12:00 (0 dB)", hint: "Fundamental & punch low", cls: "" };
+        var fxItem   = { val: p.fxBase, hint: p.fxHint, cls: "" };
+        var panItem  = { val: p.panBase, hint: p.panHint, cls: "" };
+
+        var notes = [];
+
+        if (liveAnalysis && liveAnalysis.hasSignal) {
+          var peakDb = liveAnalysis.peakDb;
+          if (peakDb > -2.5) {
+            gainItem = { val: "Kurangi -5 dB", hint: "Peak " + peakDb.toFixed(1) + " dBFS hampir klip! Turunkan Gain", cls: "alert-down" };
+            notes.push("GAIN: Turunkan -5 dB (hindari klip)");
+          } else if (peakDb > -6.0) {
+            gainItem = { val: "Kurangi -2 dB", hint: "Peak " + peakDb.toFixed(1) + " dBFS sedikit tinggi", cls: "alert-down" };
+            notes.push("GAIN: Kurangi -2 dB");
+          } else if (peakDb < -22.0) {
+            gainItem = { val: "Tambah +5 dB", hint: "Peak " + peakDb.toFixed(1) + " dBFS terlalu pelan", cls: "alert-up" };
+            notes.push("GAIN: Tambah +5 dB");
+          } else if (peakDb < -12.5) {
+            gainItem = { val: "Tambah +2.5 dB", hint: "Dorong ke target -12..-6 dBFS", cls: "alert-up" };
+            notes.push("GAIN: Tambah +2.5 dB");
+          } else {
+            gainItem = { val: "Tahan (0 dB)", hint: "Peak " + peakDb.toFixed(1) + " dBFS sudah ideal", cls: "" };
+          }
+
+          var lowRel  = liveAnalysis.lowDb - liveAnalysis.midDb;
+          var midRel  = liveAnalysis.midDb - ((liveAnalysis.lowDb + liveAnalysis.highDb) / 2);
+          var highRel = liveAnalysis.highDb - liveAnalysis.midDb;
+
+          lowItem  = computeEqStep(p.targetLowRel - lowRel,   "Tambah Low",  "Kurangi Low (cegah mendem)", "Low-end proporsional");
+          midItem  = computeEqStep(p.targetMidRel - midRel,   "Tambah Mid",  "Kurangi Mid (cegah boxy/tajam)", "Midrange seimbang");
+          highItem = computeEqStep(p.targetHighRel - highRel, "Tambah High", "Kurangi High (cegah desis/menusuk)", "High/Air seimbang");
+
+          if (lowItem.cls)  notes.push("LOW: " + lowItem.val);
+          if (midItem.cls)  notes.push("MID: " + midItem.val);
+          if (highItem.cls) notes.push("HIGH: " + highItem.val);
+        }
+
+        notes.push("FX: " + fxItem.val);
+        notes.push("PAN: " + panItem.val);
+
+        var cards = [
+          ["GAIN / TRIM", gainItem],
+          ["HIGH (8–12 kHz)", highItem],
+          ["MID (1–4 kHz)", midItem],
+          ["LOW (60–200 Hz)", lowItem],
+          ["FX / REVERB", fxItem],
+          ["PAN (L / R)", panItem]
+        ];
+
         var html = "";
-        for (var i = 0; i < p.knobs.length; i++) {
-          html += "<div class='knob-card'><span>" + p.knobs[i][0] + "</span><strong>" + p.knobs[i][1] + "</strong><small>" + p.knobs[i][2] + "</small></div>";
+        for (var i = 0; i < cards.length; i++) {
+          var item = cards[i][1];
+          html += "<div class='knob-card " + item.cls + "'>" +
+            "<span>" + cards[i][0] + "</span>" +
+            "<strong>" + esc(item.val) + "</strong>" +
+            "<small>" + esc(item.hint) + "</small>" +
+          "</div>";
         }
         document.getElementById("mixerKnobGrid").innerHTML = html;
+
+        if (liveAnalysis && liveAnalysis.hasSignal) {
+          document.getElementById("liveRealtimeDiagnosis").innerHTML =
+            "<strong>Saran Real-Time (" + esc(p.title) + "):</strong> " + esc(notes.join(" • "));
+        }
       }
 
       function populateAudioInputDevices() {
@@ -1100,6 +1231,7 @@
         if (liveMonitorGain) { try { liveMonitorGain.disconnect(); } catch (e) {} liveMonitorGain = null; }
         document.getElementById("btnStartLiveMonitor").textContent = "MULAI DENGAR MIXER";
         document.getElementById("liveSignalStatus").textContent = "STANDBY";
+        document.getElementById("liveRealtimeDiagnosis").textContent = "Klik Mulai Dengar Mixer lalu mainkan vokal/instrumen.";
       }
 
       function toggleLiveMixerMonitor() {
@@ -1116,6 +1248,7 @@
             liveMonitorGain.gain.value = document.getElementById("chkHeadphoneMonitor").checked ? 0.8 : 0;
             src.connect(liveAnalyser); liveAnalyser.connect(liveMonitorGain); liveMonitorGain.connect(audioCtx.destination);
             liveMaxHoldDb = -60;
+            lastLiveAdviceMs = 0;
             document.getElementById("btnStartLiveMonitor").textContent = "HENTIKAN MONITOR";
             document.getElementById("liveSignalStatus").textContent = "LIVE AKTIF";
             runLiveLoop();
@@ -1126,7 +1259,18 @@
         if (!liveAnalyser) return;
         var td = new Float32Array(liveAnalyser.fftSize), fd = new Uint8Array(liveAnalyser.frequencyBinCount);
         var canvas = document.getElementById("liveSpectrumCanvas"), ctx = canvas.getContext("2d");
-        function tick() {
+        var nyquist = (audioCtx ? audioCtx.sampleRate : 48000) / 2;
+
+        function bandAvgDb(fLow, fHigh) {
+          var i0 = clamp(Math.floor((fLow / nyquist) * fd.length), 0, fd.length - 1);
+          var i1 = clamp(Math.floor((fHigh / nyquist) * fd.length), i0, fd.length - 1);
+          var acc = 0, cnt = 0;
+          for (var b = i0; b <= i1; b++) { acc += fd[b]; cnt++; }
+          var norm = (cnt ? acc / cnt : 1) / 255;
+          return 20 * Math.log10(Math.max(norm, 0.0001));
+        }
+
+        function tick(now) {
           if (!liveStream) return;
           liveAnalyser.getFloatTimeDomainData(td); liveAnalyser.getByteFrequencyData(fd);
           var peak = 0, sum = 0;
@@ -1134,14 +1278,37 @@
           var pDb = peak > 1e-5 ? 20 * Math.log10(peak) : -60;
           var rDb = Math.sqrt(sum / td.length) > 1e-5 ? 20 * Math.log10(Math.sqrt(sum / td.length)) : -65;
           if (pDb > liveMaxHoldDb) liveMaxHoldDb = pDb;
+
+          var lowDb  = bandAvgDb(40, 250);
+          var midDb  = bandAvgDb(250, 4000);
+          var highDb = bandAvgDb(4000, 14000);
+
           document.getElementById("liveMeterFill").style.width = clamp(((pDb + 60) / 60) * 100, 2, 100) + "%";
           document.getElementById("livePeakDb").textContent = pDb.toFixed(1) + " dBFS";
           document.getElementById("liveMaxHold").textContent = liveMaxHoldDb.toFixed(1) + " dBFS";
           document.getElementById("liveNoiseFloor").textContent = rDb.toFixed(1) + " dB";
+
+          var tone = "Netral";
+          if (lowDb > midDb + 4 && lowDb > highDb + 4) tone = "Low Heavy";
+          else if (highDb > midDb + 4) tone = "Bright";
+          else if (midDb > lowDb + 3 && midDb > highDb + 3) tone = "Mid Forward";
+          document.getElementById("liveFreqBalance").textContent = tone;
+
           var diag = document.getElementById("liveRealtimeDiagnosis");
           if (pDb > -1.5) diag.innerHTML = "<strong style='color:#E31E14;'>CLIPPING:</strong> Turunkan knob GAIN mixer.";
           else if (pDb > -15) diag.innerHTML = "<strong style='color:#1B6B3A;'>LEVEL IDEAL:</strong> Siap direkam ke Audition.";
           else diag.textContent = "Sinyal masuk terpantau (" + pDb.toFixed(1) + " dBFS).";
+
+          if (!lastLiveAdviceMs || (now - lastLiveAdviceMs) > 280) {
+            lastLiveAdviceMs = now;
+            renderLiveMixerKnobs({
+              hasSignal: pDb > -52,
+              peakDb: pDb,
+              lowDb: lowDb,
+              midDb: midDb,
+              highDb: highDb
+            });
+          }
 
           ctx.clearRect(0, 0, canvas.width, canvas.height);
           var bars = 80, bw = (canvas.width / bars) - 2;
@@ -1152,7 +1319,7 @@
           }
           liveAnimId = requestAnimationFrame(tick);
         }
-        tick();
+        liveAnimId = requestAnimationFrame(tick);
       }
 
       /* ==================== RIWAYAT PROJECT ==================== */
@@ -1181,7 +1348,10 @@
           var v = this.getAttribute("data-view");
           document.querySelectorAll(".view-section").forEach(function (s) { s.classList.remove("active"); });
           document.getElementById(v).classList.add("active");
-          if (v === "liveMixerView") populateAudioInputDevices();
+          if (v === "liveMixerView") {
+            populateAudioInputDevices();
+            renderLiveMixerKnobs();
+          }
         });
       });
 
